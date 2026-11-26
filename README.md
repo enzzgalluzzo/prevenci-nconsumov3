@@ -23,6 +23,8 @@ node scripts/verificar.mjs out/prevencion-consumo_v1.mp4
 
 ## Audio
 
+El video ya trae música y efectos **sintetizados por código** (`node scripts/generar-audio.mjs` los escribe como .wav en `public/audio/`). Para reemplazar cualquiera por una pista con licencia, pon un .mp3 con el mismo nombre: tiene prioridad sobre el .wav.
+
 Pon los archivos con licencia en `public/audio/` con estos nombres. Si falta alguno, el render funciona igual y ese tramo queda en silencio.
 
 | Archivo | Uso |
