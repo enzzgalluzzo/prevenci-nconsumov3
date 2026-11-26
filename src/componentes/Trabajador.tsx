@@ -78,13 +78,13 @@ const Cara: React.FC<{
   // Cejas: [x1,y1,x2,y2] para la derecha del espectador; la izquierda se refleja.
   const cejas: Record<Expresion, [number, number, number, number]> = {
     neutral: [8, -20, 26, -20],
-    feliz: [8, -23, 26, -25],
+    feliz: [8, -26, 26, -25],
     preocupado: [8, -25, 26, -18],
     tranquilo: [8, -21, 26, -22],
     duda: [8, -22, 26, -19],
     mareado: [8, -19, 26, -15],
     sorpresa: [8, -28, 26, -29],
-    atento: [8, -19, 26, -22],
+    atento: [8, -22, 26, -22],
   };
   const [a, b, c, d] = cejas[expresion];
   const ojosCerrados = expresion === "tranquilo";
