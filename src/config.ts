@@ -1,0 +1,116 @@
+// Configuración central del video "Con todos los sentidos".
+// Todos los tiempos salen de la tabla del guion (sección 5 del documento).
+
+export const FPS = 30;
+export const ANCHO = 1920;
+export const ALTO = 1080;
+
+/** Interruptor general de audio. Si es false, el video se renderiza mudo. */
+export const CON_AUDIO = true;
+
+/** Frames de fundido cruzado entre escenas (video) y entre bloques (audio). */
+export const FUNDIDO_ESCENA = 8;
+export const FUNDIDO_AUDIO = 15;
+
+export const PALETA = {
+  fondoOscuro: "#003D29",
+  acento: "#03BB83",
+  verdeMedio: "#007743",
+  fondoClaro: "#F6F8F7",
+  verdePalido: "#E6F2EC",
+  texto: "#1E3D32",
+  textoSecundario: "#5C6E68",
+  menta: "#8FE8CB",
+  gris: "#A9B7B1",
+  amarillo: "#F2B200",
+  rojo: "#D64545",
+  blanco: "#FFFFFF",
+} as const;
+
+export const FUENTES = {
+  titulo: "'Century Gothic', 'Questrial', 'Didact Gothic', sans-serif",
+  apoyo: "Calibri, 'Carlito', sans-serif",
+} as const;
+
+/** Tamaños mínimos de letra (px de font-size). */
+export const TAMANO_TEXTO = 80; // texto de escena (≥ 64 px de alto)
+export const TAMANO_TITULO = 112; // títulos de bloque (≥ 90 px)
+
+/** Margen seguro del 5 %. */
+export const MARGEN_X = ANCHO * 0.05; // 96
+export const MARGEN_Y = ALTO * 0.05; // 54
+
+export type Escena = {
+  n: number;
+  bloque: 1 | 2 | 3 | 4 | 5;
+  inicio: number; // segundos
+  fin: number; // segundos
+  texto: string;
+  textoSeg: number; // segundos que el texto queda en pantalla (hasta el final de la escena)
+};
+
+export const ESCENAS: Escena[] = [
+  { n: 1, bloque: 1, inicio: 0, fin: 5, texto: "Un descuido aquí no tiene reversa.", textoSeg: 3 },
+  { n: 2, bloque: 1, inicio: 5, fin: 10, texto: "Aquí se trabaja con todos los sentidos.", textoSeg: 4 },
+  { n: 3, bloque: 2, inicio: 10, fin: 13, texto: "En Molino de Oriente está prohibido:", textoSeg: 3 },
+  { n: 4, bloque: 2, inicio: 13, fin: 17, texto: "Llegar o seguir trabajando bajo efectos", textoSeg: 4 },
+  { n: 5, bloque: 2, inicio: 17, fin: 21, texto: "Incluye medicamentos que alteren tus capacidades", textoSeg: 4 },
+  { n: 6, bloque: 2, inicio: 21, fin: 25, texto: "No portar, consumir, distribuir ni vender", textoSeg: 4 },
+  { n: 7, bloque: 2, inicio: 25, fin: 29, texto: "Tampoco en eventos de la empresa", textoSeg: 4 },
+  { n: 8, bloque: 2, inicio: 29, fin: 33, texto: "No fumar en áreas cerradas", textoSeg: 4 },
+  { n: 9, bloque: 2, inicio: 33, fin: 37, texto: "Con uniforme, tampoco se fuma afuera", textoSeg: 4 },
+  { n: 10, bloque: 2, inicio: 37, fin: 40, texto: "Incumplir esta política es falta grave", textoSeg: 3 },
+  { n: 11, bloque: 3, inicio: 40, fin: 43, texto: "¿Cuándo se hacen las pruebas?", textoSeg: 3 },
+  { n: 12, bloque: 3, inicio: 43, fin: 47, texto: "Aleatoria: cualquiera puede ser seleccionado", textoSeg: 4 },
+  { n: 13, bloque: 3, inicio: 47, fin: 50, texto: "Por sospecha razonable", textoSeg: 3 },
+  { n: 14, bloque: 3, inicio: 50, fin: 54, texto: "Después de un incidente o accidente", textoSeg: 4 },
+  { n: 15, bloque: 3, inicio: 54, fin: 57, texto: "Al ingresar a la empresa", textoSeg: 3 },
+  { n: 16, bloque: 3, inicio: 57, fin: 61, texto: "La practica personal de salud con licencia SST", textoSeg: 4 },
+  { n: 17, bloque: 3, inicio: 61, fin: 64, texto: "Tus resultados son confidenciales", textoSeg: 3 },
+  { n: 18, bloque: 4, inicio: 64, fin: 68, texto: "¿Necesitas ayuda? Pídela.", textoSeg: 4 },
+  { n: 19, bloque: 4, inicio: 68, fin: 72, texto: "La dependencia también es un tema de salud", textoSeg: 4 },
+  { n: 20, bloque: 4, inicio: 72, fin: 76, texto: "Te orientamos hacia tu EPS y ARL", textoSeg: 4 },
+  { n: 21, bloque: 5, inicio: 76, fin: 80, texto: "Trabaja sobrio. Vuelve completo a casa.", textoSeg: 4 },
+  { n: 22, bloque: 5, inicio: 80, fin: 84, texto: "Molino de Oriente · Política SIG-TH-POL-01-01", textoSeg: 4 },
+];
+
+export const DURACION_TOTAL = 84 * FPS; // 2520 cuadros
+
+export const seg = (s: number) => Math.round(s * FPS);
+export const duracionEscena = (e: Escena) => seg(e.fin - e.inicio);
+/** Frame (relativo a la escena) en el que entra el texto. */
+export const entradaTexto = (e: Escena) => seg(e.fin - e.inicio - e.textoSeg);
+
+/** Pistas de audio esperadas en public/audio/. Si falta alguna, ese tramo queda en silencio. */
+export const PISTAS = {
+  tension: "audio/musica_tension.mp3",
+  principal: "audio/musica_principal.mp3",
+  calida: "audio/musica_calida.mp3",
+} as const;
+
+export type Efecto = { archivo: string; seg: number; volumen?: number };
+
+/** Efectos de sonido, en segundos absolutos del video. */
+export const EFECTOS: Efecto[] = [
+  { archivo: "audio/sfx_golpe.mp3", seg: 4.2 }, // 1: congelado, golpe sordo
+  { archivo: "audio/sfx_rebobinado.mp3", seg: 5.0 }, // 2: rebobinado
+  { archivo: "audio/sfx_transicion.mp3", seg: 10.0 }, // 3: golpe suave de transición
+  { archivo: "audio/sfx_distorsion.mp3", seg: 13.3, volumen: 0.5 }, // 4
+  { archivo: "audio/sfx_tictac_lento.mp3", seg: 17.2 }, // 5
+  { archivo: "audio/sfx_clic.mp3", seg: 21.8 }, // 6: cuatro clics
+  { archivo: "audio/sfx_clic.mp3", seg: 22.5 },
+  { archivo: "audio/sfx_clic.mp3", seg: 23.2 },
+  { archivo: "audio/sfx_clic.mp3", seg: 23.9 },
+  { archivo: "audio/sfx_festivo.mp3", seg: 25.0, volumen: 0.6 }, // 7
+  { archivo: "audio/sfx_humo.mp3", seg: 30.3 }, // 8
+  { archivo: "audio/sfx_acierto.mp3", seg: 35.6 }, // 9
+  { archivo: "audio/sfx_barajado.mp3", seg: 43.3 }, // 12
+  { archivo: "audio/sfx_ding.mp3", seg: 45.2 },
+  { archivo: "audio/sfx_saco.mp3", seg: 50.4 }, // 14
+  { archivo: "audio/sfx_nota_ascendente.mp3", seg: 54.5 }, // 15
+  { archivo: "audio/sfx_empaque.mp3", seg: 58.0 }, // 16
+  { archivo: "audio/sfx_candado.mp3", seg: 62.6 }, // 17
+  { archivo: "audio/sfx_pad.mp3", seg: 68.2, volumen: 0.6 }, // 19
+  { archivo: "audio/sfx_nota_ascendente.mp3", seg: 73.5 }, // 20
+  { archivo: "audio/sfx_acorde_final.mp3", seg: 81.0 }, // 22
+];
