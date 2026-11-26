@@ -15,7 +15,7 @@ export const Escena18: React.FC = () => {
   const respira = Math.sin(f * 0.08);
 
   // Trabajador: duda (0-22), camina (22-80), se sienta (80-90)
-  const x = interpolate(f, [22, 80], [250, 770], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: enInOut });
+  const x = interpolate(f, [22, 80], [250, 950], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: enInOut });
   const caminando = f >= 22 && f < 82;
   const sentadoOp = ip(f, [80, 90], [0, 1]);
   const dudando = f < 22;
@@ -67,7 +67,7 @@ export const Escena18: React.FC = () => {
         <path d="M 820 740 L 1260 740 L 900 900 L 440 900 Z" fill="#FFE7A8" opacity={0.16} style={{ mixBlendMode: "screen" }} />
 
         {/* sillas */}
-        <E18_Silla x={715} piso={PISO + 20} asiento={PISO - 100} />
+        <E18_Silla x={935} piso={PISO + 20} asiento={PISO - 100} />
         <E18_Silla x={1560} piso={PISO + 20} asiento={PISO - 100} mirar={-1} color="#5C7F6B" />
 
         {/* Talento Humano (al otro lado) */}
@@ -106,7 +106,7 @@ export const Escena18: React.FC = () => {
           <g transform={`translate(0 ${baja})`}>
             <Trabajador
               {...comun}
-              x={770}
+              x={950}
               sentado
               expresion={expTrab}
               opacidad={sentadoOp}

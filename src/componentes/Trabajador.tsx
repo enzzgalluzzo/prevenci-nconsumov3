@@ -360,8 +360,9 @@ export const Trabajador: React.FC<TrabajadorProps> = ({
           </g>
 
           {/* cuello y cabeza */}
+          {/* el cuello se estira con la cabeza para que no quede hueco al asentir */}
+          <rect x={-14} y={hombroY - 22 + Math.min(cabezaY, 0)} width={28} height={26 + Math.abs(cabezaY)} fill={pielOsc} />
           <g transform={`translate(0 ${cabezaY})`}>
-            <rect x={-14} y={hombroY - 22} width={28} height={26} fill={pielOsc} />
             <g transform={`translate(0 ${cabezaCY}) rotate(${cabezaGiro})`}>
               {/* pelo detrás */}
               {genero === "m" ? (

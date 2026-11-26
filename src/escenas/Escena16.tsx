@@ -46,7 +46,7 @@ export const Escena16: React.FC = () => {
   const puerto = { x: mano.x, y: mano.y - 150 };
 
   // empaque
-  const B = { x: mano.x + 8, y: mano.y - 232 };
+  const B = { x: mano.x + 30, y: mano.y - 125 };
   const LARGO = 140;
   const rasga = 30;
   const tiemb = f >= 22 && f < rasga ? Math.sin(f * 2.4) * 2.2 : 0;
@@ -76,7 +76,14 @@ export const Escena16: React.FC = () => {
   const retira = ip(f, [rasga + 62, rasga + 82], [0, 1]);
   H = { x: H.x + (reposo.x - H.x) * retira, y: H.y + (reposo.y - H.y) * retira };
   const hombroLibre = { x: SX + 40, y: hombro.y + 14 };
-  const codoLibre = ik(hombroLibre, H, 140);
+  // el brazo libre tiene la misma proporción que el del personaje: si el objetivo queda lejos, la mano se queda en su alcance
+  const L = 105;
+  const alcance = Math.hypot(H.x - hombroLibre.x, H.y - hombroLibre.y);
+  if (alcance > 2 * L - 8) {
+    const k = (2 * L - 8) / alcance;
+    H = { x: hombroLibre.x + (H.x - hombroLibre.x) * k, y: hombroLibre.y + (H.y - hombroLibre.y) * k };
+  }
+  const codoLibre = ik(hombroLibre, H, L);
 
   // bolsa vacía que cae
   const caida = ip(f, [rasga + 4, rasga + 36], [0, 1]);
@@ -161,9 +168,9 @@ export const Escena16: React.FC = () => {
         )}
         {/* brazo libre con manga de bata */}
         <g>
-          <polyline points={`${hombroLibre.x},${hombroLibre.y} ${codoLibre.x},${codoLibre.y} ${H.x},${H.y}`} fill="none" stroke="#C3CEC9" strokeWidth={50} strokeLinecap="round" strokeLinejoin="round" />
-          <polyline points={`${hombroLibre.x},${hombroLibre.y} ${codoLibre.x},${codoLibre.y} ${H.x},${H.y}`} fill="none" stroke="#F7F9F8" strokeWidth={42} strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={H.x} cy={H.y} r={24} fill={PIELES.clara} />
+          <polyline points={`${hombroLibre.x},${hombroLibre.y} ${codoLibre.x},${codoLibre.y} ${H.x},${H.y}`} fill="none" stroke="#C3CEC9" strokeWidth={44} strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points={`${hombroLibre.x},${hombroLibre.y} ${codoLibre.x},${codoLibre.y} ${H.x},${H.y}`} fill="none" stroke="#F7F9F8" strokeWidth={36} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={H.x} cy={H.y} r={21} fill={PIELES.clara} />
           <circle cx={H.x + 6} cy={H.y + 6} r={15} fill="#D6AE8E" opacity={0.45} />
         </g>
       </Lienzo>

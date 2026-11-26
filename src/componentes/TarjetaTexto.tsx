@@ -3,6 +3,12 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { ESCENAS, entradaTexto, FUENTES, MARGEN_X, MARGEN_Y, PALETA, TAMANO_TEXTO, TAMANO_TITULO } from "../config";
 import { clamp, suave } from "./utilidades";
 
+/** Century Gothic no trae un "·" bien espaciado: ese carácter se dibuja con Calibri (el texto no cambia). */
+const formatear = (t: string): React.ReactNode =>
+  t.includes("·")
+    ? t.split("·").flatMap((parte, i) => (i === 0 ? [parte] : [<span key={i} style={{ fontFamily: FUENTES.apoyo }}>·</span>, parte]))
+    : t;
+
 /** Entrada común: fundido + desplazamiento corto (10 cuadros). */
 export const useEntrada = (desde: number, distancia = 14, dur = 10) => {
   const f = useCurrentFrame();
@@ -65,7 +71,7 @@ export const TextoEscena: React.FC<{
             letterSpacing: -0.5,
           }}
         >
-          {e.texto}
+          {formatear(e.texto)}
         </div>
       </div>
     </AbsoluteFill>
@@ -125,7 +131,7 @@ export const TarjetaTexto: React.FC<{
             letterSpacing: -1,
           }}
         >
-          {e.texto}
+          {formatear(e.texto)}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
