@@ -8,46 +8,46 @@ export const E16Fondo: React.FC<{ f: number }> = ({ f }) => (
   <g>
     <defs>
       <linearGradient id="e16-pared" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-        <stop offset="0" stopColor="#E3F1E9" />
-        <stop offset="1" stopColor="#C9E1D5" />
+        <stop offset="0" stopColor="#FBF0DC" />
+        <stop offset="1" stopColor="#F1DDBD" />
       </linearGradient>
       <linearGradient id="e16-piso" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#DDE6E1" />
-        <stop offset="1" stopColor="#A9B9B2" />
+        <stop offset="0" stopColor="#EFE5D6" />
+        <stop offset="1" stopColor="#C9B8A2" />
       </linearGradient>
       <linearGradient id="e16-afuera" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#CFEAF6" />
-        <stop offset="1" stopColor="#EAF6E6" />
+        <stop offset="1" stopColor="#FFF4E0" />
       </linearGradient>
     </defs>
     <rect x={0} y={0} width={1920} height={760} fill="url(#e16-pared)" />
     {/* zócalo */}
-    <rect x={0} y={590} width={1920} height={170} fill="#B9D6C7" opacity={0.7} />
-    <rect x={0} y={586} width={1920} height={8} fill="#F2F8F4" />
+    <rect x={0} y={590} width={1920} height={170} fill="#EBCB9C" opacity={0.7} />
+    <rect x={0} y={586} width={1920} height={8} fill="#FFF8EC" />
     <rect x={0} y={740} width={1920} height={340} fill="url(#e16-piso)" />
-    <rect x={0} y={738} width={1920} height={8} fill="#8FA89C" opacity={0.5} />
+    <rect x={0} y={738} width={1920} height={8} fill="#B79C7A" opacity={0.5} />
 
     <g style={{ filter: "blur(5px)" }}>
       {/* ventana */}
-      <rect x={900} y={110} width={360} height={310} rx={10} fill="#F6FBF8" />
+      <rect x={900} y={110} width={360} height={310} rx={10} fill="#FFFBF3" />
       <rect x={918} y={128} width={324} height={274} fill="url(#e16-afuera)" />
       <ellipse cx={1010} cy={380} rx={90} ry={55} fill="#8DBF9B" opacity={0.8} />
       <ellipse cx={1150} cy={390} rx={110} ry={60} fill="#7BB28D" opacity={0.7} />
-      <rect x={1076} y={128} width={10} height={274} fill="#F6FBF8" />
-      <rect x={918} y={258} width={324} height={10} fill="#F6FBF8" />
-      <rect x={890} y={420} width={380} height={16} rx={6} fill="#EEF4F1" />
+      <rect x={1076} y={128} width={10} height={274} fill="#FFFBF3" />
+      <rect x={918} y={258} width={324} height={10} fill="#FFFBF3" />
+      <rect x={890} y={420} width={380} height={16} rx={6} fill="#F8F0E2" />
       {/* camilla */}
-      <rect x={90} y={630} width={380} height={44} rx={14} fill="#F4F8F6" />
-      <rect x={90} y={612} width={380} height={30} rx={14} fill="#8FE8CB" opacity={0.7} />
-      <rect x={110} y={674} width={14} height={90} fill="#9FB0A9" />
-      <rect x={436} y={674} width={14} height={90} fill="#9FB0A9" />
+      <rect x={90} y={630} width={380} height={44} rx={14} fill="#FFFAF2" />
+      <rect x={90} y={612} width={380} height={30} rx={14} fill="#F8CF7A" opacity={0.7} />
+      <rect x={110} y={674} width={14} height={90} fill="#B5A794" />
+      <rect x={436} y={674} width={14} height={90} fill="#B5A794" />
       <rect x={90} y={580} width={90} height={40} rx={16} fill="#FFFFFF" />
       {/* vitrina */}
-      <rect x={1560} y={230} width={250} height={520} rx={8} fill="#F4F8F6" />
-      <rect x={1578} y={250} width={214} height={230} fill="#CFE7DD" />
-      <rect x={1578} y={500} width={214} height={230} fill="#CFE7DD" />
+      <rect x={1560} y={230} width={250} height={520} rx={8} fill="#FFFAF2" />
+      <rect x={1578} y={250} width={214} height={230} fill="#F6E6C8" />
+      <rect x={1578} y={500} width={214} height={230} fill="#F6E6C8" />
       {[330, 400].map((yy) => (
-        <rect key={yy} x={1578} y={yy} width={214} height={6} fill="#F4F8F6" />
+        <rect key={yy} x={1578} y={yy} width={214} height={6} fill="#FFFAF2" />
       ))}
       {[0, 1, 2, 3].map((i) => (
         <rect key={i} x={1596 + i * 48} y={290} width={30} height={40} rx={6} fill={i % 2 ? PALETA.acento : "#FFFFFF"} opacity={0.85} />
@@ -61,9 +61,9 @@ export const E16Fondo: React.FC<{ f: number }> = ({ f }) => (
       <rect x={572} y={220} width={56} height={20} rx={4} fill={PALETA.verdeMedio} />
       {/* cuadro / afiche de pared */}
       <rect x={1330} y={180} width={130} height={170} rx={6} fill="#FFFFFF" opacity={0.85} />
-      <rect x={1350} y={200} width={90} height={60} fill="#B9DECE" />
-      <rect x={1350} y={280} width={90} height={8} fill="#CFE7DD" />
-      <rect x={1350} y={300} width={60} height={8} fill="#CFE7DD" />
+      <rect x={1350} y={200} width={90} height={60} fill="#F3D7A8" />
+      <rect x={1350} y={280} width={90} height={8} fill="#F6E6C8" />
+      <rect x={1350} y={300} width={60} height={8} fill="#F6E6C8" />
     </g>
     {/* haz de luz de la ventana */}
     <g style={{ mixBlendMode: "screen" }} opacity={0.5 + 0.05 * Math.sin(f * 0.08)}>
@@ -88,7 +88,7 @@ export const E16Dispositivo: React.FC = () => (
     <rect x={-17} y={-160} width={34} height={14} rx={6} fill="#6E7D78" />
     <rect x={-12} y={-157} width={24} height={6} rx={3} fill="#2E3A36" />
     {/* pantallita sin texto */}
-    <rect x={-28} y={-100} width={56} height={34} rx={6} fill="#0F3B2B" />
+    <rect x={-28} y={-100} width={56} height={34} rx={6} fill="#3A2A20" />
     <rect x={-22} y={-93} width={30} height={5} rx={2.5} fill={PALETA.acento} />
     <rect x={-22} y={-83} width={42} height={5} rx={2.5} fill={PALETA.menta} opacity={0.7} />
     <circle cx={0} cy={-40} r={13} fill={PALETA.acento} />
@@ -102,7 +102,7 @@ export const E16Boquilla: React.FC = () => (
   <g>
     <rect x={-46} y={-12} width={96} height={24} rx={10} fill="#FFFFFF" />
     <rect x={-46} y={2} width={96} height={10} rx={5} fill="#DDE5E1" />
-    <rect x={-56} y={-19} width={16} height={38} rx={6} fill="#F4F8F6" />
+    <rect x={-56} y={-19} width={16} height={38} rx={6} fill="#FFFAF2" />
     <rect x={-56} y={4} width={16} height={15} rx={6} fill="#D2DBD7" />
     <rect x={38} y={-9} width={14} height={18} rx={6} fill="#EEF3F0" />
     <path d="M -34 -7 L 30 -7" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" opacity={0.9} />

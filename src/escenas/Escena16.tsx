@@ -134,7 +134,7 @@ export const Escena16: React.FC = () => {
         {/* alcohosensor */}
         <g transform={`translate(${mano.x} ${mano.y}) scale(${1.0})`}>
           <E16Dispositivo />
-          {insertada && <circle cx={0} cy={-40} r={22} fill={"#8FE8CB"} opacity={0.35 * led} />}
+          {insertada && <circle cx={0} cy={-40} r={22} fill={"#F8CF7A"} opacity={0.35 * led} />}
         </g>
         {/* dedos sobre el agarre */}
         <rect x={mano.x - 44} y={mano.y - 16} width={88} height={30} rx={15} fill={PIELES.clara} />
@@ -159,7 +159,7 @@ export const Escena16: React.FC = () => {
             transform={`translate(${B.x + 80 + 120 * ip(f, [rasga, rasga + 22], [0, 1], enOut)} ${B.y - 40 * ip(f, [rasga, rasga + 22], [0, 1], enOut) + 120 * Math.pow(ip(f, [rasga, rasga + 22], [0, 1]), 2)}) rotate(${150 * ip(f, [rasga, rasga + 22], [0, 1])})`}
             opacity={1 - ip(f, [rasga + 8, rasga + 22], [0, 1])}
           >
-            <rect x={-12} y={-30} width={14} height={62} fill="#FFFFFF" fillOpacity={0.4} stroke="#007743" strokeOpacity={0.4} strokeWidth={2} />
+            <rect x={-12} y={-30} width={14} height={62} fill="#FFFFFF" fillOpacity={0.4} stroke="#EE913F" strokeOpacity={0.4} strokeWidth={2} />
           </g>
         )}
         <E16Particulas x={B.x + 76} y={B.y} t={tRasgado} />

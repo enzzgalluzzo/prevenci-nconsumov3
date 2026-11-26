@@ -9,7 +9,7 @@ export const Escena10: React.FC = () => {
   const desp = Math.sin(f * 0.035) * 40;
   const respira = 1 + Math.sin(f * 0.04) * 0.03;
   return (
-    <TarjetaTexto n={10} fondo={PALETA.amarillo} colorTexto={PALETA.fondoOscuro} tamano={90}>
+    <TarjetaTexto n={10} fondo={PALETA.amarillo} colorTexto={PALETA.texto} tamano={90}>
       <AbsoluteFill>
         <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
           <defs>
@@ -27,11 +27,11 @@ export const Escena10: React.FC = () => {
             <ellipse cx={0} cy={0} rx={900} ry={520} fill="url(#e10-luz)" />
           </g>
           <g transform={`translate(${-desp * 0.6} 0)`} opacity={0.08}>
-            <circle cx={1650} cy={880} r={230} fill={PALETA.verdeMedio} />
-            <circle cx={230} cy={230} r={170} fill={PALETA.verdeMedio} />
+            <circle cx={1650} cy={880} r={230} fill="#FFFFFF" opacity={0.25} />
+            <circle cx={230} cy={230} r={170} fill="#FFFFFF" opacity={0.25} />
           </g>
-          <rect x={0} y={0} width={1920} height={30} fill={PALETA.fondoOscuro} />
-          <rect x={0} y={1050} width={1920} height={30} fill={PALETA.fondoOscuro} />
+          <rect x={0} y={0} width={1920} height={30} fill={PALETA.acento} />
+          <rect x={0} y={1050} width={1920} height={30} fill={PALETA.acento} />
         </svg>
       </AbsoluteFill>
     </TarjetaTexto>

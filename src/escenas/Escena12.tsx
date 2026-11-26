@@ -3,9 +3,9 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { PALETA } from "../config";
 import { TextoEscena } from "../componentes/TarjetaTexto";
 import { Acabado, Cielo, Desenfoque, HazLuz, Lienzo, Polvo, TINTES } from "../componentes/Cine";
-import { clamp, oscurecer } from "../componentes/utilidades";
+import { clamp, oscurecer, PIELES } from "../componentes/utilidades";
 
-const COLORES = [PALETA.blanco, PALETA.amarillo, PALETA.acento, PALETA.menta, PALETA.gris];
+const COLORES = [PIELES.clara, PIELES.media, PIELES.trigueña, PIELES.oscura, PIELES.morena];
 const COLS = 4;
 const X0 = 708;
 const Y0 = 285;
@@ -23,14 +23,20 @@ const GRUPOS: [number, [number, number][]][] = [
 ];
 const GANADOR = 5; // casco que se ilumina (por identidad)
 
+/** Carita de un trabajador con cofia blanca (cada casilla es una persona). `color` = tono de piel. */
 const Casco: React.FC<{ color: string }> = ({ color }) => (
-  <g transform="translate(0 22)">
-    <ellipse cx={0} cy={6} rx={62} ry={9} fill="#000" opacity={0.15} />
-    <path d="M -58 0 Q -60 -66 0 -70 Q 60 -66 58 0 Z" fill={color} />
-    <path d="M 14 -68 Q 58 -62 58 0 L 24 0 Z" fill={oscurecer(color, 0.14)} />
-    <rect x={-9} y={-71} width={18} height={72} rx={6} fill={oscurecer(color, 0.07)} />
-    <rect x={-70} y={-6} width={140} height={14} rx={7} fill={oscurecer(color, 0.1)} />
-    <path d="M -38 -44 Q -30 -58 -14 -62" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.6} />
+  <g transform="translate(0 14)">
+    <ellipse cx={0} cy={52} rx={50} ry={8} fill="#000" opacity={0.12} />
+    <circle cx={0} cy={4} r={42} fill={color} />
+    <path d="M 14 -36 A 42 42 0 0 1 14 44 A 50 50 0 0 0 14 -36 Z" fill={oscurecer(color, 0.12)} opacity={0.7} />
+    <circle cx={-14} cy={8} r={4.5} fill="#1F1A17" />
+    <circle cx={14} cy={8} r={4.5} fill="#1F1A17" />
+    <path d="M -12 24 Q 0 32 12 24" stroke="#1F1A17" strokeWidth={3.5} fill="none" strokeLinecap="round" />
+    {/* cofia */}
+    <path d="M -48 -8 Q -56 -48 -24 -64 Q 0 -76 24 -64 Q 56 -48 48 -8 Z" fill="#FFFFFF" />
+    <path d="M 14 -70 Q 56 -52 48 -8 L 24 -8 Q 34 -38 14 -70 Z" fill="#E4E8E6" />
+    <path d="M -26 -14 Q -32 -40 -14 -60 M 2 -12 Q -2 -44 6 -70" stroke="#D5DBD8" strokeWidth={2.5} fill="none" strokeLinecap="round" />
+    <path d="M -48 -14 L 48 -14 L 48 -8 q -5 7 -10 0 q -5 7 -10 0 q -5 7 -10 0 q -5 7 -10 0 q -5 7 -10 0 q -5 7 -10 0 q -5 7 -10 0 q -5 7 -10 0 Z" fill="#FFFFFF" stroke="#D0D6D3" strokeWidth={2} strokeLinejoin="round" />
   </g>
 );
 
@@ -112,7 +118,7 @@ export const Escena12: React.FC = () => {
           <rect x={596} y={150} width={748} height={522} rx={14} fill="none" stroke="#D5DDDA" strokeWidth={3} />
           {Array.from({ length: 12 }).map((_, s) => {
             const p = slotPos(s);
-            return <rect key={s} x={p.x - 78} y={p.y - 62} width={156} height={136} rx={14} fill="#E6F2EC" stroke="#C5D8CF" strokeWidth={3} />;
+            return <rect key={s} x={p.x - 78} y={p.y - 62} width={156} height={136} rx={14} fill={PALETA.verdePalido} stroke="#EAD9B8" strokeWidth={3} />;
           })}
           {/* pinza */}
           <rect x={800} y={60} width={340} height={78} rx={16} fill="#6D7A76" />

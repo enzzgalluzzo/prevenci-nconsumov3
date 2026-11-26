@@ -18,8 +18,8 @@ export const Audio: React.FC<{ disponibles: string[] }> = ({ disponibles }) => {
   // Tiempos clave (cuadros absolutos)
   const corteTension = seg(4.2); // la imagen se congela: la música se corta en seco
   const inicioPrincipal = seg(5);
-  const inicioCalida = seg(64);
-  const finCalida = seg(76);
+  const inicioCalida = seg(61); // bloque 4 (escena 18)
+  const finCalida = seg(78); // incluye la escena 23 (familia)
   const finVideo = DURACION_TOTAL;
 
   return (
@@ -39,7 +39,7 @@ export const Audio: React.FC<{ disponibles: string[] }> = ({ disponibles }) => {
               const t = f + inicioPrincipal; // cuadro absoluto
               // entrada, baja en la escena 10, sale en el bloque 4, vuelve en el cierre y se desvanece al final
               const entrada = interpolate(t, [inicioPrincipal, inicioPrincipal + 8], [0, 1], c);
-              const bajaEsc10 = interpolate(t, [seg(37), seg(37.5), seg(39.6), seg(40)], [1, 0.4, 0.4, 1], c);
+              const bajaEsc10 = interpolate(t, [seg(33), seg(33.5), seg(35.6), seg(36)], [1, 0.4, 0.4, 1], c);
               const bloque4 = interpolate(t, [inicioCalida - F, inicioCalida, finCalida - F, finCalida], [1, 0, 0, 1], c);
               const final = interpolate(t, [finVideo - seg(2.5), finVideo - 2], [1, 0], c);
               return 0.8 * entrada * bajaEsc10 * bloque4 * final;

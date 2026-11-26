@@ -35,13 +35,13 @@ export const Escena17: React.FC = () => {
   return (
     <AbsoluteFill>
       <Lienzo>
-        <Cielo id="e17-fondo" arriba="#CBE6DA" abajo="#F2F8F5" y2={SUELO_17} />
+        <Cielo id="e17-fondo" arriba="#F6E3C2" abajo="#FFF8EC" y2={SUELO_17} />
         <circle cx={300} cy={160} r={220} fill="#FFFFFF" opacity={0.18} />
         <Desenfoque px={6}>
           <E17Skyline />
         </Desenfoque>
-        <Cielo id="e17-suelo" arriba="#E4F0E9" abajo="#C5DCD0" y1={SUELO_17} y2={1080} />
-        <rect x={0} y={SUELO_17 - 4} width={1920} height={8} fill="#B3CFC1" />
+        <Cielo id="e17-suelo" arriba="#F1E2CA" abajo="#D9C2A0" y1={SUELO_17} y2={1080} />
+        <rect x={0} y={SUELO_17 - 4} width={1920} height={8} fill="#CDB28C" />
         <ellipse cx={900} cy={SUELO_17 + 60} rx={900} ry={30} fill="#FFFFFF" opacity={0.25} />
 
         <E17Ips x={1290} brillo={brillo} />

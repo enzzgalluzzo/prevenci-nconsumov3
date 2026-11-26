@@ -13,15 +13,16 @@ const fallo = (m) => {
   console.log("✘ " + m);
 };
 
-// Textos esperados, copiados letra por letra del guion
-const GUION = [
+// Textos esperados por número de escena (v2: sin la 7; la 23 es la de familia)
+const GUION = {};
+[
   "Un descuido aquí no tiene reversa.",
   "Aquí se trabaja con todos los sentidos.",
   "En Molino de Oriente está prohibido:",
   "Llegar o seguir trabajando bajo efectos",
   "Incluye medicamentos que alteren tus capacidades",
   "No portar, consumir, distribuir ni vender",
-  "Tampoco en eventos de la empresa",
+  null, // 7: eliminada en la v2
   "No fumar en áreas cerradas",
   "Con uniforme, tampoco se fuma afuera",
   "Incumplir esta política es falta grave",
@@ -37,14 +38,14 @@ const GUION = [
   "Te orientamos hacia tu EPS y ARL",
   "Trabaja sobrio. Vuelve completo a casa.",
   "Molino de Oriente · Política SIG-TH-POL-01-01",
-];
+].forEach((t, i) => t && (GUION[i + 1] = t));
+GUION[23] = "Tus hijos te esperan. Ese tiempo no vuelve.";
 
 const filas = [...config.matchAll(/\{ n: (\d+), bloque: \d, inicio: ([\d.]+), fin: ([\d.]+), texto: "([^"]+)", textoSeg: ([\d.]+) \}/g)];
 if (filas.length !== 22) fallo(`Se esperaban 22 escenas en config.ts y hay ${filas.length}`);
 let fin = 0;
 for (const [, n, ini, f, texto, tseg] of filas) {
-  const i = Number(n) - 1;
-  if (texto !== GUION[i]) fallo(`Escena ${n}: el texto no coincide con el guion ("${texto}")`);
+  if (texto !== GUION[Number(n)]) fallo(`Escena ${n}: el texto no coincide con el guion ("${texto}")`);
   const palabras = texto.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   if (palabras > 8) fallo(`Escena ${n}: ${palabras} palabras (máx. 8)`);
   if (Number(tseg) < 3) fallo(`Escena ${n}: texto ${tseg} s (mín. 3)`);
@@ -52,7 +53,7 @@ for (const [, n, ini, f, texto, tseg] of filas) {
   if (Number(ini) !== fin) fallo(`Escena ${n}: empieza en ${ini} s y debería empezar en ${fin} s`);
   fin = Number(f);
 }
-if (fin !== 84) fallo(`La última escena termina en ${fin} s (deben ser 84)`);
+if (fin !== 86) fallo(`La última escena termina en ${fin} s (deben ser 86)`);
 console.log(`Textos revisados: ${filas.length}. Duración por guion: ${fin} s = ${fin * 30} cuadros.`);
 
 // Palabras prohibidas en el código de las escenas
@@ -75,7 +76,7 @@ if (mp4) {
     const salida = execFileSync("npx", ["remotion", "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets,r_frame_rate,width,height,codec_name", "-of", "default=nw=1", mp4], { encoding: "utf8", shell: true });
     console.log(salida.trim());
     const frames = Number(/nb_read_packets=(\d+)/.exec(salida)?.[1]);
-    if (frames !== 2520) fallo(`El MP4 tiene ${frames} cuadros (deben ser 2520)`);
+    if (frames !== 2580) fallo(`El MP4 tiene ${frames} cuadros (deben ser 2580)`);
     if (!/width=1920/.test(salida) || !/height=1080/.test(salida)) fallo("El MP4 no es 1920x1080");
     if (!/codec_name=h264/.test(salida)) fallo("El MP4 no es H.264");
   } catch (e) {

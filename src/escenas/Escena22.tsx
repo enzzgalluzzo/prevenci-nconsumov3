@@ -42,7 +42,7 @@ export const Escena22: React.FC = () => {
               height: 420,
               borderRadius: 44,
               background: PALETA.blanco,
-              boxShadow: `0 28px 60px rgba(0, 25, 17, 0.38), 0 0 ${60 + acorde * 50}px rgba(143, 232, 203, ${0.25 + acorde * 0.3})`,
+              boxShadow: `0 28px 60px rgba(90, 50, 15, 0.3), 0 0 ${60 + acorde * 50}px rgba(255, 241, 204, ${0.25 + acorde * 0.3})`,
               display: "flex",
               justifyContent: "center",
               alignItems: "center",

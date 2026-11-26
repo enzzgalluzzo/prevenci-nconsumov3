@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, random, useCurrentFrame } from "remotion";
+import { PALETA } from "../config";
 
 /**
  * Capa cinematográfica para el estilo 2D semiplano:
@@ -116,7 +117,7 @@ export const Tinte: React.FC<{ color: string; opacidad?: number; modo?: React.CS
 }) => <AbsoluteFill style={{ background: color, opacity: opacidad, mixBlendMode: modo, pointerEvents: "none" }} />;
 
 /** Viñeta en los bordes. */
-export const Vineta: React.FC<{ intensidad?: number; color?: string }> = ({ intensidad = 0.45, color = "0,25,17" }) => (
+export const Vineta: React.FC<{ intensidad?: number; color?: string }> = ({ intensidad = 0.45, color = PALETA.vineta }) => (
   <AbsoluteFill
     style={{
       background: `radial-gradient(ellipse 75% 70% at 50% 45%, rgba(${color},0) 55%, rgba(${color},${intensidad}) 100%)`,

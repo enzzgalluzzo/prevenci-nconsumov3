@@ -43,6 +43,8 @@ const PALETA_VERDE = {
   velo: "#003D29",
   /** ribete del cuello del uniforme */
   ribete: "#007743",
+  /** color (r,g,b) de la viñeta de los bordes */
+  vineta: "0,25,17",
 };
 
 const PALETA_CALIDA: typeof PALETA_VERDE = {
@@ -65,6 +67,7 @@ const PALETA_CALIDA: typeof PALETA_VERDE = {
   bandaDegradado: "70,40,12",
   velo: "#3A230E",
   ribete: "#EE913F",
+  vineta: "38,22,8",
 };
 
 export const PALETA = TEMA === "calido" ? PALETA_CALIDA : PALETA_VERDE;
@@ -144,16 +147,17 @@ export const EFECTOS: Efecto[] = [
   { archivo: "audio/sfx_clic.mp3", seg: 22.5 },
   { archivo: "audio/sfx_clic.mp3", seg: 23.2 },
   { archivo: "audio/sfx_clic.mp3", seg: 23.9 },
-  { archivo: "audio/sfx_festivo.mp3", seg: 25.0, volumen: 0.6 }, // 7
-  { archivo: "audio/sfx_humo.mp3", seg: 30.3 }, // 8
-  { archivo: "audio/sfx_acierto.mp3", seg: 35.6 }, // 9
-  { archivo: "audio/sfx_barajado.mp3", seg: 43.3 }, // 12
-  { archivo: "audio/sfx_ding.mp3", seg: 45.2 },
-  { archivo: "audio/sfx_saco.mp3", seg: 50.4 }, // 14
-  { archivo: "audio/sfx_nota_ascendente.mp3", seg: 54.5 }, // 15
-  { archivo: "audio/sfx_empaque.mp3", seg: 58.0 }, // 16
-  { archivo: "audio/sfx_candado.mp3", seg: 62.6 }, // 17
-  { archivo: "audio/sfx_pad.mp3", seg: 68.2, volumen: 0.6 }, // 19
-  { archivo: "audio/sfx_nota_ascendente.mp3", seg: 73.5 }, // 20
-  { archivo: "audio/sfx_acorde_final.mp3", seg: 81.0 }, // 22
+  { archivo: "audio/sfx_humo.mp3", seg: 26.3 }, // 8
+  { archivo: "audio/sfx_acierto.mp3", seg: 31.6 }, // 9
+  { archivo: "audio/sfx_barajado.mp3", seg: 39.3 }, // 12
+  { archivo: "audio/sfx_ding.mp3", seg: 41.2 },
+  { archivo: "audio/sfx_distorsion.mp3", seg: 44.0, volumen: 0.35 }, // 13: la mano se acerca al molino
+  { archivo: "audio/sfx_saco.mp3", seg: 47.4 }, // 14
+  { archivo: "audio/sfx_nota_ascendente.mp3", seg: 51.5 }, // 15
+  { archivo: "audio/sfx_empaque.mp3", seg: 55.0 }, // 16
+  { archivo: "audio/sfx_candado.mp3", seg: 59.6 }, // 17
+  { archivo: "audio/sfx_pad.mp3", seg: 65.2, volumen: 0.6 }, // 19
+  { archivo: "audio/sfx_nota_ascendente.mp3", seg: 70.5 }, // 20
+  { archivo: "audio/sfx_tictac_lento.mp3", seg: 73.4, volumen: 0.7 }, // 23: el reloj de la casa
+  { archivo: "audio/sfx_acorde_final.mp3", seg: 83.0 }, // 22
 ];

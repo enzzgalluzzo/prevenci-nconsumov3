@@ -66,7 +66,7 @@ const Labios: React.FC<{ color: string }> = ({ color }) => (
 export const Escena06: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const verde = PALETA.verdeMedio;
+  const verde = PALETA.acento;
 
   const iconos: React.ReactNode[] = [
     <FaHandHolding key={0} x={-45} y={-45} size={90} color={verde} />,

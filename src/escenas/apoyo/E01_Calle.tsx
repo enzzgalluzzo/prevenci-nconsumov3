@@ -85,12 +85,12 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
     caminando = true;
   } else {
     // camina hasta el borde, se detiene, mira hacia los carros, deja pasar y cruza
-    wx = ip(t, [0, 26, 96, 150], [740, 770, 770, 880]);
-    wy = ip(t, [0, 26, 96, 150], [ACERA_LEJOS - 20, ACERA_LEJOS - 4, ACERA_LEJOS - 4, 740]);
-    we = ip(t, [0, 26, 96, 150], [0.72, 0.74, 0.74, 0.95]);
-    caminando = t < 26 || t > 96;
-    cabezaGiro = ip(t, [28, 40, 84, 94], [0, 12, 12, 0]);
-    mirada = [ip(t, [28, 40, 84, 94], [0, 1, 1, 0]), 0];
+    wx = ip(t, [0, 18, 62, 118], [740, 770, 770, 880]);
+    wy = ip(t, [0, 18, 62, 118], [ACERA_LEJOS - 20, ACERA_LEJOS - 4, ACERA_LEJOS - 4, 740]);
+    we = ip(t, [0, 18, 62, 118], [0.72, 0.74, 0.74, 0.95]);
+    caminando = t < 18 || t > 62;
+    cabezaGiro = ip(t, [18, 28, 52, 60], [0, 12, 12, 0]);
+    mirada = [ip(t, [18, 28, 52, 60], [0, 1, 1, 0]), 0];
   }
   // vaivén de mareo (solo en riesgo)
   const vaiven = riesgo ? 6 * Math.sin(t * 0.21) + 3 * Math.sin(t * 0.47) : 0;
@@ -99,7 +99,7 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
   // ---------- carro ----------
   // escena 1: viene por el carril cercano desde la derecha, del lado que tapa el bulto.
   // escena 2: el mismo carro pasa de largo mientras él espera en la acera.
-  const cx = riesgo ? ip(t, [30, CONGELA], [2600, 1230], (x) => x) : ip(t, [10, 92], [2450, -600], (x) => x);
+  const cx = riesgo ? ip(t, [30, CONGELA], [2600, 1230], (x) => x) : ip(t, [2, 58], [2450, -600], (x) => x);
   const cy = riesgo ? 806 : 760;
   const giro = -(riesgo ? (2450 - cx) : (2450 - cx)) * 0.9;
 
@@ -116,7 +116,7 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
         x={wx}
         y={wy}
         escala={we}
-        expresion={riesgo ? "mareado" : t > 26 && t < 96 ? "atento" : "tranquilo"}
+        expresion={riesgo ? "mareado" : t > 18 && t < 62 ? "atento" : "feliz"}
         paso={caminando ? t * 0.42 : undefined}
         torsoGiro={vaiven + tropiezo}
         cabezaGiro={cabezaGiro + (riesgo ? vaiven * 0.6 : 0)}

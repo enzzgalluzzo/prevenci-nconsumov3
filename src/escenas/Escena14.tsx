@@ -3,7 +3,6 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { PALETA } from "../config";
 import { TextoEscena } from "../componentes/TarjetaTexto";
 import { Acabado, Cielo, Desenfoque, HazLuz, Lienzo, Polvo, TINTES } from "../componentes/Cine";
-import { Montacargas } from "../componentes/Montacargas";
 import { Bulto, TorreBultos } from "../componentes/TorreBultos";
 import { Trabajador } from "../componentes/Trabajador";
 import { clamp } from "../componentes/utilidades";
@@ -64,9 +63,6 @@ export const Escena14: React.FC = () => {
   const byFinal = PISO - 22;
   const rotCae = interpolate(f, [0, 12, 20], [-25, 12, 8], clamp);
 
-  // baliza giratoria
-  const ang = f * 7;
-  const pulsoBal = 0.6 + 0.4 * Math.cos((ang * Math.PI) / 180);
 
   const paso = f * 0.28;
 
@@ -97,25 +93,12 @@ export const Escena14: React.FC = () => {
         <HazLuz id="e14-luz" x={1000} y={0} anchoArriba={120} anchoAbajo={560} largo={760} inclinacion={40} color="#FFE6B0" opacidad={0.22} />
         <Polvo semilla="e14" x={200} y={100} ancho={1500} alto={600} cantidad={28} opacidad={0.3} />
 
-        {/* montacargas detenido y vacío */}
-        <Montacargas x={430} y={PISO + 10} escala={1.05} operario={false} />
-
-        {/* baliza ámbar giratoria sobre el techo del montacargas */}
-        <g transform={`translate(${430 - 60 * 1.05} ${PISO + 10 - 392 * 1.05})`}>
-          <g style={{ mixBlendMode: "screen" }}>
-            <g transform={`rotate(${ang})`}>
-              <path d="M 0 0 L 520 -90 L 520 90 Z" fill="#FFB347" opacity={0.17} />
-            </g>
-            <g transform={`rotate(${ang + 180})`}>
-              <path d="M 0 0 L 520 -90 L 520 90 Z" fill="#FFB347" opacity={0.17} />
-            </g>
-            <circle r={90} fill="#FFB347" opacity={0.14 * pulsoBal} />
-          </g>
-          <rect x={-18} y={-4} width={36} height={12} rx={4} fill="#2E3634" />
-          <path d="M -16 -4 Q -16 -34 0 -34 Q 16 -34 16 -4 Z" fill="#F29A2E" />
-          <path d="M -9 -8 Q -9 -26 0 -28" stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.6} strokeLinecap="round" />
-          <circle r={14} cy={-18} fill="#FFD27A" opacity={0.6 * pulsoBal} />
+        {/* arrume de bultos que se vino abajo (los operarios cargan al hombro; no hay montacargas) */}
+        <g transform={`rotate(-4 520 ${PISO + 10})`}>
+          <TorreBultos x={520} y={PISO + 10} escala={1.05} filas={4} columnas={2} />
         </g>
+        <Bulto x={470} y={PISO - 250} rot={-14} />
+        <Bulto x={600} y={PISO - 236} rot={18} />
 
         {/* bultos caídos amontonados */}
         <g>

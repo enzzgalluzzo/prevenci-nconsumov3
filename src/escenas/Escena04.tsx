@@ -94,7 +94,7 @@ export const Escena04: React.FC = () => {
             <g key={i}>
               <circle cx={ix + 4} cy={iy + 8} r={62} fill="#000" opacity={0.12} />
               <circle cx={ix} cy={iy} r={62} fill="#fff" opacity={0.88} />
-              <Ic x={ix - 30} y={iy - 30} size={60} color={PALETA.verdeMedio} />
+              <Ic x={ix - 30} y={iy - 30} size={60} color={PALETA.acento} />
             </g>
           );
         })}

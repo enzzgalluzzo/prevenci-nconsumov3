@@ -1,11 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Acabado, Cielo, Desenfoque, HazLuz, Lienzo, Polvo, TINTES } from "../componentes/Cine";
 import { TextoEscena } from "../componentes/TarjetaTexto";
 import { REPARTO } from "../componentes/reparto";
 import { Trabajador } from "../componentes/Trabajador";
 import { clamp } from "../componentes/utilidades";
-import { PALETA } from "../config";
+import { PlantaMolino } from "./apoyo/PlantaMolino";
 
 const ip = (f: number, a: number[], b: number[], easing = Easing.inOut(Easing.cubic)) =>
   interpolate(f, a, b, { ...clamp, easing });
@@ -28,37 +28,8 @@ const CigarroMano: React.FC<{ rot: number; opacidad: number }> = ({ rot, opacida
   </g>
 );
 
-const Fachada: React.FC = () => (
-  <g>
-    <rect x={0} y={150} width={1920} height={520} fill="#B8B2A4" />
-    <rect x={0} y={150} width={1920} height={40} fill="#8E8878" />
-    {/* paneles verticales */}
-    {Array.from({ length: 16 }).map((_, i) => (
-      <rect key={i} x={i * 130} y={190} width={4} height={480} fill="#9C9686" opacity={0.7} />
-    ))}
-    {/* franja verde de la planta */}
-    <rect x={0} y={560} width={1920} height={36} fill={PALETA.verdeMedio} />
-    {/* ventanas altas */}
-    {[140, 340, 1360, 1560, 1730].map((x) => (
-      <g key={x}>
-        <rect x={x} y={230} width={130} height={110} rx={6} fill="#6E8F9E" />
-        <rect x={x} y={230} width={130} height={36} rx={6} fill="#A9C4CF" opacity={0.7} />
-      </g>
-    ))}
-    {/* portón */}
-    <rect x={1100} y={400} width={230} height={260} fill="#7C8588" />
-    {Array.from({ length: 9 }).map((_, i) => (
-      <rect key={i} x={1100} y={406 + i * 28} width={230} height={4} fill="#5E6669" />
-    ))}
-    {/* panel blanco con logo */}
-    <rect x={560} y={230} width={520} height={250} rx={14} fill="#FFFFFF" />
-    <rect x={560} y={230} width={520} height={250} rx={14} fill="none" stroke="#D9DEDB" strokeWidth={6} />
-    <image href={staticFile("logo_full.png")} x={600} y={250} width={440} height={210} preserveAspectRatio="xMidYMid meet" />
-    {/* puerta */}
-    <rect x={380} y={430} width={110} height={230} fill="#4C5558" />
-    <rect x={392} y={444} width={86} height={110} fill="#8FB1BF" opacity={0.7} />
-  </g>
-);
+/** Fachada real de la planta (ver apoyo/PlantaMolino.tsx). */
+const Fachada: React.FC = () => <PlantaMolino id="e09-planta" x={250} y={672} escala={1.0} />;
 
 const Arbol: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>

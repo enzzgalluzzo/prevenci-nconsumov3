@@ -7,7 +7,7 @@ export const SUELO_17 = 750;
 
 /** Fondo claro: degradado verde pálido y paisaje urbano simple (se usa dentro de <Desenfoque>). */
 export const E17Skyline: React.FC = () => {
-  const colores = ["#C4DDD0", "#CFE4D9", "#B9D4C6", "#D6E8DF"];
+  const colores = ["#EAD4B2", "#F0DDBF", "#E2C9A3", "#F4E4CA"];
   let x = -40;
   const bloques: React.ReactNode[] = [];
   let i = 0;
@@ -21,7 +21,7 @@ export const E17Skyline: React.FC = () => {
         <rect x={x + w * 0.68} y={SUELO_17 - alto} width={w * 0.32} height={alto} fill={oscurecer(col, 0.07)} />
         {Array.from({ length: Math.floor(alto / 56) }).map((_, r) =>
           [0, 1].map((cc) => (
-            <rect key={`${r}-${cc}`} x={x + 14 + cc * (w * 0.4)} y={SUELO_17 - alto + 18 + r * 50} width={w * 0.2} height={22} fill="#EAF5F0" opacity={0.8} />
+            <rect key={`${r}-${cc}`} x={x + 14 + cc * (w * 0.4)} y={SUELO_17 - alto + 18 + r * 50} width={w * 0.2} height={22} fill="#FFF6E8" opacity={0.8} />
           )),
         )}
       </g>,
@@ -34,7 +34,7 @@ export const E17Skyline: React.FC = () => {
       {bloques}
       {[120, 560, 980, 1400, 1790].map((cx, k) => (
         <g key={cx}>
-          <rect x={cx - 6} y={SUELO_17 - 70} width={12} height={70} fill="#7FA48F" />
+          <rect x={cx - 6} y={SUELO_17 - 70} width={12} height={70} fill="#A88B6A" />
           <circle cx={cx} cy={SUELO_17 - 96} r={50 + (k % 2) * 10} fill="#9CC7AE" />
         </g>
       ))}
@@ -105,8 +105,8 @@ export const E17Ips: React.FC<{ x: number; brillo: number }> = ({ x, brillo }) =
       <rect x={300} y={-370} width={80} height={370} fill="#C9D6D0" opacity={0.45} />
       <rect x={-14} y={-384} width={408} height={20} rx={6} fill="#D5DEDA" />
       {/* franja verde con el rótulo IPS */}
-      <rect x={0} y={-364} width={380} height={96} fill={PALETA.verdeMedio} />
-      <rect x={0} y={-276} width={380} height={8} fill={oscurecer(PALETA.verdeMedio, 0.25)} />
+      <rect x={0} y={-364} width={380} height={96} fill={PALETA.acento} />
+      <rect x={0} y={-276} width={380} height={8} fill={oscurecer(PALETA.acento, 0.25)} />
       <text x={190} y={-292} textAnchor="middle" fontFamily={FUENTES.titulo} fontWeight={700} fontSize={76} fill="#FFFFFF" letterSpacing={6}>
         IPS
       </text>

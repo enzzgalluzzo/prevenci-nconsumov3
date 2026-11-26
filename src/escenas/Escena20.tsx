@@ -59,7 +59,7 @@ const Tarjeta: React.FC<{ cx: number; cy: number; encendida: number; pulso: numb
         fontFamily={FUENTES.titulo}
         fontWeight={700}
         fontSize={84}
-        fill={encendida > 0.5 ? PALETA.verdeMedio : PALETA.textoSecundario}
+        fill={encendida > 0.5 ? PALETA.texto : PALETA.textoSecundario}
       >
         {etiqueta}
       </text>
@@ -95,7 +95,7 @@ export const Escena20: React.FC = () => {
   return (
     <AbsoluteFill>
       <Lienzo>
-        <Cielo id="e20-fondo" arriba="#F3FAF6" abajo="#CFE8DB" />
+        <Cielo id="e20-fondo" arriba="#FFF8EC" abajo="#F3DDB8" />
         {/* formas suaves */}
         <circle cx={260} cy={160} r={300} fill={PALETA.menta} opacity={0.22} />
         <circle cx={1700} cy={880} r={340} fill={PALETA.acento} opacity={0.12} />
