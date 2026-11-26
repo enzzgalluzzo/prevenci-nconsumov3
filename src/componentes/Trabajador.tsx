@@ -38,7 +38,7 @@ export type TrabajadorProps = {
   ropa?: "overol" | "camisa" | "bata" | "civil";
   colorRopa?: string;
   colorPantalon?: string;
-  casco?: string | null; // color del casco o null sin casco
+  casco?: string | null; // color de la COFIA (gorro de malla de planta de alimentos) o null sin cofia
   logo?: boolean; // logo en el pecho
   brazoIzq?: Brazo;
   brazoDer?: Brazo;
@@ -277,7 +277,7 @@ export const Trabajador: React.FC<TrabajadorProps> = ({
 
         <g transform={`rotate(${torsoGiro} 0 ${caderaY})`}>
           {/* cola de caballo detrás */}
-          {genero === "m" && (
+          {genero === "m" && !casco && (
             <g transform={`translate(0 ${cabezaCY + cabezaY}) rotate(${cabezaGiro})`}>
               <path d="M -34 6 Q -62 50 -40 92 Q -26 60 -12 30 Z" fill={pelo} />
             </g>
@@ -305,7 +305,7 @@ export const Trabajador: React.FC<TrabajadorProps> = ({
             {ropa === "overol" && (
               <>
                 {/* uniforme blanco: cuello con ribete verde, cremallera, bolsillo y pretina */}
-                <path d={`M -26 ${hombroY - 8} L 0 ${hombroY + 18} L 26 ${hombroY - 8}`} stroke={PALETA.verdeMedio} strokeWidth={5} fill="none" strokeLinejoin="round" />
+                <path d={`M -26 ${hombroY - 8} L 0 ${hombroY + 18} L 26 ${hombroY - 8}`} stroke={PALETA.ribete} strokeWidth={5} fill="none" strokeLinejoin="round" />
                 <path d={`M 0 ${hombroY + 18} L 0 ${caderaY + 8}`} stroke="#C3CEC9" strokeWidth={3} />
                 <rect x={12} y={hombroY + 40} width={34} height={30} rx={5} fill="none" stroke="#C3CEC9" strokeWidth={3} />
                 <rect x={-58} y={caderaY - 6} width={116} height={10} fill="#DCE3E0" />
@@ -313,7 +313,7 @@ export const Trabajador: React.FC<TrabajadorProps> = ({
             )}
             {ropa === "camisa" && (
               <>
-                <path d={`M -26 ${hombroY - 8} L -6 ${hombroY + 20} L 0 ${hombroY + 6} L 6 ${hombroY + 20} L 26 ${hombroY - 8}`} stroke={PALETA.verdeMedio} strokeWidth={5} fill="none" strokeLinejoin="round" />
+                <path d={`M -26 ${hombroY - 8} L -6 ${hombroY + 20} L 0 ${hombroY + 6} L 6 ${hombroY + 20} L 26 ${hombroY - 8}`} stroke={PALETA.ribete} strokeWidth={5} fill="none" strokeLinejoin="round" />
                 <path d={`M 0 ${hombroY + 14} L 0 ${caderaY + 8}`} stroke="#C3CEC9" strokeWidth={3} />
                 {[30, 60, 90].map((d) => (
                   <circle key={d} cx={6} cy={hombroY + d} r={3} fill="#C3CEC9" />
@@ -366,7 +366,7 @@ export const Trabajador: React.FC<TrabajadorProps> = ({
             <g transform={`translate(0 ${cabezaCY}) rotate(${cabezaGiro})`}>
               {/* pelo detrás */}
               {genero === "m" ? (
-                <path d="M -50 -6 Q -54 46 -34 56 L 34 56 Q 54 46 50 -6 Z" fill={pelo} />
+                !casco && <path d="M -50 -6 Q -54 46 -34 56 L 34 56 Q 54 46 50 -6 Z" fill={pelo} />
               ) : (
                 !casco && <path d="M -50 -4 Q -50 -52 0 -54 Q 50 -52 50 -4 Z" fill={pelo} />
               )}
@@ -390,14 +390,14 @@ export const Trabajador: React.FC<TrabajadorProps> = ({
                 <path d="M -50 -6 Q -48 -56 0 -55 Q 48 -56 50 -6 Q 30 -34 -6 -30 Q -34 -28 -50 -6 Z" fill={pelo} />
               )}
               <Cara expresion={expresion} mirada={mirada} genero={genero} />
-              {/* casco */}
+              {/* cofia: gorro de malla abullonado con borde elástico fruncido (no casco) */}
               {casco && (
                 <g>
-                  <path d="M -52 -18 Q -54 -76 0 -78 Q 54 -76 52 -18 Z" fill={casco} />
-                  <path d="M 14 -76 Q 54 -72 52 -18 L 22 -18 Z" fill={oscurecer(casco, 0.1)} />
-                  <rect x={-62} y={-24} width={124} height={12} rx={6} fill={oscurecer(casco, 0.08)} />
-                  <rect x={-8} y={-78} width={16} height={58} rx={6} fill={oscurecer(casco, 0.06)} />
-                  {nuevo && <path d="M -30 -60 Q -20 -70 -6 -72" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.85} />}
+                  <path d="M -57 -10 Q -68 -58 -30 -78 Q 0 -92 30 -78 Q 68 -58 57 -10 Z" fill={casco} />
+                  <path d="M 16 -84 Q 66 -62 57 -10 L 28 -10 Q 40 -46 16 -84 Z" fill={oscurecer(casco, 0.07)} />
+                  <path d="M -34 -16 Q -42 -48 -20 -74 M -4 -14 Q -8 -52 2 -84 M 26 -16 Q 34 -48 22 -76" stroke={oscurecer(casco, 0.13)} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.75} />
+                  <path d="M -58 -18 L 58 -18 L 58 -12 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 q -5.8 9 -11.6 0 Z" fill={casco} stroke={oscurecer(casco, 0.14)} strokeWidth={2.5} strokeLinejoin="round" />
+                  {nuevo && <path d="M -32 -58 Q -22 -72 -6 -76" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.85} />}
                 </g>
               )}
             </g>

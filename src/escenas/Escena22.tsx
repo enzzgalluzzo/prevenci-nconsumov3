@@ -56,7 +56,7 @@ export const Escena22: React.FC = () => {
       </TarjetaTexto>
 
       <Acabado vineta={0.35} />
-      <AbsoluteFill style={{ background: PALETA.fondoOscuro, opacity: oscuro, pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: PALETA.velo, opacity: oscuro, pointerEvents: "none" }} />
     </AbsoluteFill>
   );
 };

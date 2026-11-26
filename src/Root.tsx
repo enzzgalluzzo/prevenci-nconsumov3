@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition, staticFile } from "remotion";
-import { ALTO, ANCHO, CON_AUDIO, DURACION_TOTAL, EFECTOS, FPS, PISTAS } from "./config";
+import { ALTO, ANCHO, CON_AUDIO, DURACION_TOTAL, duracionEscena, EFECTOS, ESCENAS, FPS, PISTAS } from "./config";
+import { ESCENA_POR_N } from "./escenas";
 import { Prueba } from "./Prueba";
 import { Video, VideoProps } from "./Video";
 
@@ -31,10 +32,26 @@ const buscarAudio = async (): Promise<string[]> => {
   return res.filter((r): r is string => r !== null);
 };
 
+/** Una escena sola, sin audio: para páneles y revisión (props: { n }). */
+const EscenaSola: React.FC<{ n: number }> = ({ n }) => {
+  const C = ESCENA_POR_N[n];
+  return <C />;
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
     <Composition id="Prueba" component={Prueba} durationInFrames={60} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition
+      id="Escena"
+      component={EscenaSola}
+      durationInFrames={150}
+      fps={FPS}
+      width={ANCHO}
+      height={ALTO}
+      defaultProps={{ n: 1 }}
+      calculateMetadata={async ({ props }) => ({ durationInFrames: duracionEscena(ESCENAS.find((e) => e.n === props.n)!) })}
+    />
     <Composition
       id="Video"
       component={Video}

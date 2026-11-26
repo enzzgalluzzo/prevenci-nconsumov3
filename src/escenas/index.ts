@@ -5,7 +5,6 @@ import { Escena03 } from "./Escena03";
 import { Escena04 } from "./Escena04";
 import { Escena05 } from "./Escena05";
 import { Escena06 } from "./Escena06";
-import { Escena07 } from "./Escena07";
 import { Escena08 } from "./Escena08";
 import { Escena09 } from "./Escena09";
 import { Escena10 } from "./Escena10";
@@ -21,28 +20,15 @@ import { Escena19 } from "./Escena19";
 import { Escena20 } from "./Escena20";
 import { Escena21 } from "./Escena21";
 import { Escena22 } from "./Escena22";
+import { Escena23 } from "./Escena23";
+import { ESCENAS } from "../config";
 
-export const COMPONENTES_ESCENAS: React.FC[] = [
-  Escena01,
-  Escena02,
-  Escena03,
-  Escena04,
-  Escena05,
-  Escena06,
-  Escena07,
-  Escena08,
-  Escena09,
-  Escena10,
-  Escena11,
-  Escena12,
-  Escena13,
-  Escena14,
-  Escena15,
-  Escena16,
-  Escena17,
-  Escena18,
-  Escena19,
-  Escena20,
-  Escena21,
-  Escena22,
-];
+/** Componente de cada escena por su número (la 7 ya no está; la 23 es la de familia). */
+export const ESCENA_POR_N: Record<number, React.FC> = {
+  1: Escena01, 2: Escena02, 3: Escena03, 4: Escena04, 5: Escena05, 6: Escena06, 8: Escena08, 9: Escena09,
+  10: Escena10, 11: Escena11, 12: Escena12, 13: Escena13, 14: Escena14, 15: Escena15, 16: Escena16, 17: Escena17,
+  18: Escena18, 19: Escena19, 20: Escena20, 21: Escena21, 22: Escena22, 23: Escena23,
+};
+
+/** En el orden de la línea de tiempo (config.ts). */
+export const COMPONENTES_ESCENAS: React.FC[] = ESCENAS.map((e) => ESCENA_POR_N[e.n]);

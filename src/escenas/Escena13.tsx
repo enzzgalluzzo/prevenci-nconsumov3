@@ -6,53 +6,55 @@ import { Acabado, Cielo, Desenfoque, HazLuz, Lienzo, Polvo, TINTES } from "../co
 import { Trabajador } from "../componentes/Trabajador";
 import { REPARTO } from "../componentes/reparto";
 import { clamp } from "../componentes/utilidades";
-import { E13_Molino } from "./apoyo/E13_Molino";
+import { MolinoRodillos } from "./apoyo/MolinoRodillos";
 
 const PISO = 740;
 const ESC = 1.25;
-const SEP = 290; // separación entre trabajador y supervisor
+const MX = 560; // molino cercano
+const BOCA = { x: MX, y: PISO - 270 * ESC }; // boca de los rodillos
 
+/**
+ * Escena 13 (4 s): sospecha razonable. Un operario mareado, frente al molino en marcha,
+ * acerca la mano a la boca de los rodillos sin darse cuenta. El supervisor llega a tiempo,
+ * le pone la mano en el hombro y lo retira de la máquina.
+ */
 export const Escena13: React.FC = () => {
   const f = useCurrentFrame();
-  const inOut = Easing.inOut(Easing.cubic);
+  const sale = Easing.out(Easing.cubic);
 
-  // posiciones locales (antes del giro). Ambos miran a la izquierda (mirar = -1).
-  const camina = interpolate(f, [0, 40], [940, 770], { ...clamp, easing: Easing.out(Easing.quad) });
-  const xw = f < 52 ? camina : 770 - (f - 52) * 2.6;
-  const xsPath = interpolate(f, [0, 40], [1500, 770 + SEP], { ...clamp, easing: Easing.out(Easing.quad) });
-  const xs = f < 40 ? xsPath : xw + SEP;
-  const cf = 770 + SEP / 2;
-  const sx = interpolate(f, [52, 62], [1, -1], { ...clamp, easing: inOut });
+  // mareo del operario
+  const env = interpolate(f, [0, 10, 60, 80], [0.6, 1, 1, 0.2], clamp);
+  const vaiven = 7 * env * Math.sin(f * 0.25);
+  // la mano se acerca sola a los rodillos y se detiene cuando llega el supervisor
+  const alcance = interpolate(f, [6, 52], [12, 76], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const retira = interpolate(f, [58, 74], [0, 1], { ...clamp, easing: sale });
+  const hombroMano = alcance * (1 - retira) + 10 * retira;
+  const xw = 880 + 50 * retira;
 
-  // tropiezo y tambaleo del trabajador
-  const env = interpolate(f, [12, 20, 40, 54], [0, 1, 0.7, 0.15], clamp);
-  const tropiezo = interpolate(f, [16, 24, 34], [0, 14, 4], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const torso = tropiezo + 10 * env * Math.sin(f * 0.42);
-  const pasoW = f < 52 ? f * 0.5 + 1.3 * Math.sin(f * 0.33) * env : (f - 52) * 0.3 + 26;
-  const cabeza = 10 * env * Math.sin(f * 0.3 + 1);
+  // supervisor: entra caminando por la derecha y pone la mano en el hombro
+  const xs = interpolate(f, [8, 50], [1720, 1180], { ...clamp, easing: sale }) + 50 * retira;
+  const brazoSup = interpolate(f, [44, 56], [10, 80], { ...clamp, easing: sale });
+  const supCamina = f > 8 && f < 50;
 
-  const hombroSup = interpolate(f, [28, 44], [8, 80], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const codoSup = interpolate(f, [28, 44], [8, -20], clamp);
-  const supCamina = f < 40 || f >= 54;
-  const pasoS = f < 40 ? f * 0.45 : (f - 54) * 0.3 + 18;
-
-  const flotanteP = 0.5 + 0.5 * Math.sin(f * 0.2);
+  // aviso: halo amarillo en la boca del molino mientras la mano se acerca
+  const peligro = interpolate(f, [24, 40, 58, 68], [0, 1, 1, 0], clamp);
+  const pulso = 0.5 + 0.5 * Math.sin(f * 0.6);
 
   return (
     <AbsoluteFill>
       <Lienzo>
-        <Cielo id="e13-pared" arriba="#2F403D" abajo="#5A6F68" y2={620} />
-        <Cielo id="e13-piso" arriba="#7C8A84" abajo="#4C5A55" y1={620} y2={1080} />
-        {/* franja de seguridad en el piso */}
-        <rect x={0} y={640} width={1920} height={10} fill={PALETA.amarillo} opacity={0.5} />
+        <Cielo id="e13-pared" arriba="#3A4744" abajo="#66776F" y2={620} />
+        <Cielo id="e13-piso" arriba="#8A958F" abajo="#55615C" y1={620} y2={1080} />
+        <rect x={0} y={636} width={1920} height={10} fill={PALETA.amarillo} opacity={0.5} />
 
-        {/* ventanal y lámparas del fondo */}
+        {/* ventanal, lámparas y tubería del techo */}
         <Desenfoque px={6}>
-          <rect x={900} y={90} width={560} height={150} rx={6} fill="#A9C4D1" opacity={0.55} />
+          <rect x={980} y={90} width={560} height={150} rx={6} fill="#A9C4D1" opacity={0.5} />
           {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x={900 + i * 140} y={90} width={8} height={150} fill="#3C4C48" />
+            <rect key={i} x={980 + i * 140} y={90} width={8} height={150} fill="#3C4C48" />
           ))}
-          {[820, 1180, 1540].map((lx) => (
+          <rect x={0} y={40} width={1920} height={26} fill="#AEB7BB" opacity={0.7} />
+          {[880, 1240, 1600].map((lx) => (
             <g key={lx}>
               <rect x={lx - 3} y={0} width={6} height={80} fill="#202B28" />
               <path d={`M ${lx - 60} 110 L ${lx + 60} 110 L ${lx + 36} 80 L ${lx - 36} 80 Z`} fill="#2B3835" />
@@ -61,62 +63,49 @@ export const Escena13: React.FC = () => {
           ))}
         </Desenfoque>
 
-        {/* máquinas del fondo, desenfocadas */}
-        <Desenfoque px={5}>
-          {[760, 1080, 1400, 1720].map((mx, i) => (
-            <E13_Molino key={mx} id={`e13-fd${i}`} x={mx} y={628} escala={0.62} tubos={420} />
+        {/* línea de molinos del fondo, como en la planta */}
+        <Desenfoque px={4}>
+          {[1000, 1300, 1600, 1900].map((mx, i) => (
+            <MolinoRodillos key={mx} id={`e13-fd${i}`} x={mx} y={630} escala={0.62} t={f + i * 7} />
           ))}
         </Desenfoque>
 
-        {/* luz industrial */}
-        <HazLuz id="e13-luz1" x={820} y={110} anchoArriba={90} anchoAbajo={420} largo={640} inclinacion={-30} color="#FFF0C4" opacidad={0.3} />
-        <HazLuz id="e13-luz2" x={1180} y={110} anchoArriba={90} anchoAbajo={420} largo={640} inclinacion={30} color="#FFF0C4" opacidad={0.26} />
-        <HazLuz id="e13-luz3" x={1540} y={110} anchoArriba={90} anchoAbajo={420} largo={640} inclinacion={-20} color="#FFF0C4" opacidad={0.22} />
+        <HazLuz id="e13-luz1" x={880} y={110} anchoArriba={90} anchoAbajo={420} largo={640} inclinacion={-30} color="#FFF0C4" opacidad={0.3} />
+        <HazLuz id="e13-luz2" x={1240} y={110} anchoArriba={90} anchoAbajo={420} largo={640} inclinacion={30} color="#FFF0C4" opacidad={0.24} />
 
-        {/* molino cercano */}
-        <E13_Molino id="e13-pr" x={360} y={668} escala={1.2} tubos={420} />
+        {/* molino cercano, en marcha */}
+        <MolinoRodillos id="e13-pr" x={MX} y={PISO} escala={ESC} t={f} />
+        <g opacity={peligro}>
+          <circle cx={BOCA.x} cy={BOCA.y} r={92 + 14 * pulso} fill={PALETA.amarillo} opacity={0.18} />
+          <circle cx={BOCA.x} cy={BOCA.y} r={92 + 14 * pulso} fill="none" stroke={PALETA.amarillo} strokeWidth={7} opacity={0.85} />
+        </g>
 
-        {/* harina en el aire */}
         <Polvo semilla="e13a" x={80} y={80} ancho={1760} alto={620} cantidad={44} opacidad={0.5} />
 
-        {/* pareja (se voltea con un giro) */}
-        <g transform={`translate(${cf} 0) scale(${sx} 1) translate(${-cf} 0)`}>
-          {/* mareo: estrellitas que orbitan */}
-          {f > 12 && f < 56 && (
-            <g opacity={interpolate(f, [12, 18, 46, 56], [0, 0.9, 0.9, 0], clamp)}>
-              {[0, 1, 2].map((i) => {
-                const a = f * 0.25 + (i * Math.PI * 2) / 3;
-                return (
-                  <circle key={i} cx={xw + 20 + Math.cos(a) * 52} cy={PISO - 480 + Math.sin(a) * 12} r={6} fill={PALETA.amarillo} opacity={0.5 + 0.5 * flotanteP} />
-                );
-              })}
-            </g>
-          )}
-          <Trabajador
-            {...REPARTO.trabajador}
-            x={xw}
-            y={PISO}
-            escala={ESC}
-            mirar={-1}
-            expresion="mareado"
-            paso={pasoW}
-            torsoGiro={torso}
-            cabezaGiro={cabeza}
-            brazoIzq={{ hombro: 30 + 30 * env * Math.sin(f * 0.4), codo: 10 }}
-            brazoDer={{ hombro: 24 - 24 * env * Math.sin(f * 0.4 + 1), codo: 20 }}
-          />
-          <Trabajador
-            {...REPARTO.supervisor}
-            x={xs}
-            y={PISO}
-            escala={ESC}
-            mirar={-1}
-            expresion={f < 44 ? "atento" : "tranquilo"}
-            paso={supCamina ? pasoS : undefined}
-            brazoDer={{ hombro: hombroSup, codo: codoSup }}
-            brazoIzq={{ hombro: 8, codo: 8 }}
-          />
-        </g>
+        {/* operario mareado: la mano va hacia los rodillos */}
+        <Trabajador
+          {...REPARTO.trabajador}
+          x={xw}
+          y={PISO}
+          escala={ESC}
+          mirar={-1}
+          expresion={f < 56 ? "mareado" : f < 76 ? "sorpresa" : "preocupado"}
+          torsoGiro={vaiven + 6 * (1 - retira)}
+          cabezaGiro={vaiven * 0.7}
+          brazoDer={{ hombro: hombroMano, codo: 6 }}
+          brazoIzq={{ hombro: 10 + 8 * env * Math.sin(f * 0.3), codo: 10 }}
+        />
+        {/* supervisor */}
+        <Trabajador
+          {...REPARTO.supervisor}
+          x={xs}
+          y={PISO}
+          escala={ESC}
+          mirar={-1}
+          expresion={f < 60 ? "atento" : "tranquilo"}
+          paso={supCamina ? f * 0.5 : undefined}
+          brazoDer={{ hombro: brazoSup, codo: -20 * (brazoSup / 80) }}
+        />
       </Lienzo>
       <Acabado tinte={TINTES.fria} tinteOpacidad={0.14} vineta={0.45} />
       <TextoEscena n={13} />

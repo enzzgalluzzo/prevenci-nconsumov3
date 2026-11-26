@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remo
 import { Acabado, TINTES } from "../componentes/Cine";
 import { TextoEscena } from "../componentes/TarjetaTexto";
 import { clamp } from "../componentes/utilidades";
-import { Bodega, CONGELA } from "./apoyo/E01_Bodega";
+import { Calle as Bodega, CONGELA } from "./apoyo/E01_Calle";
 import { IconoRebobinar, LineasVHS } from "./apoyo/E02_Rebobinado";
 
 const REBOBINADO = 24; // cuadros de rebobinado

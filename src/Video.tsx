@@ -22,7 +22,7 @@ const VeloBucle: React.FC = () => {
   const f = useCurrentFrame();
   const entrada = interpolate(f, [0, 14], [1, 0], clamp);
   const salida = interpolate(f, [DURACION_TOTAL - 16, DURACION_TOTAL - 1], [0, 1], clamp);
-  return <AbsoluteFill style={{ background: PALETA.fondoOscuro, opacity: Math.max(entrada, salida) }} />;
+  return <AbsoluteFill style={{ background: PALETA.velo, opacity: Math.max(entrada, salida) }} />;
 };
 
 export const Video: React.FC<VideoProps> = ({ audioDisponible }) => {

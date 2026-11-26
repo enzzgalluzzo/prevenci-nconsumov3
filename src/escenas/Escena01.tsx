@@ -3,9 +3,9 @@ import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remo
 import { Acabado, TINTES } from "../componentes/Cine";
 import { TextoEscena } from "../componentes/TarjetaTexto";
 import { clamp } from "../componentes/utilidades";
-import { Bodega, CONGELA } from "./apoyo/E01_Bodega";
+import { Calle as Bodega, CONGELA } from "./apoyo/E01_Calle";
 
-/** Escena 1 (0-5 s): plano subjetivo, visión doble y borrosa; todo se congela antes del choque. */
+/** Escena 1 (0-5 s): bajo efectos, cruza la calle frente a la planta con el bulto en el hombro equivocado; no ve el carro y todo se congela antes del golpe. */
 export const Escena01: React.FC = () => {
   const f = useCurrentFrame();
   const t = Math.min(f, CONGELA); // después del cuadro 126 todo queda detenido

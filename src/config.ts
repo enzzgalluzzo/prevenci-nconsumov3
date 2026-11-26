@@ -12,7 +12,14 @@ export const CON_AUDIO = true;
 export const FUNDIDO_ESCENA = 8;
 export const FUNDIDO_AUDIO = 15;
 
-export const PALETA = {
+/**
+ * Tema de color. "calido" = colores institucionales de Molino de Oriente (amarillos y naranjas
+ * pastel, como la fachada de la planta). "verde" = la paleta de la v1, por si hay que volver.
+ * Los nombres de las claves se conservan para no tocar cada escena.
+ */
+export const TEMA: "calido" | "verde" = "calido";
+
+const PALETA_VERDE = {
   fondoOscuro: "#003D29",
   acento: "#03BB83",
   verdeMedio: "#007743",
@@ -25,7 +32,42 @@ export const PALETA = {
   amarillo: "#F2B200",
   rojo: "#D64545",
   blanco: "#FFFFFF",
-} as const;
+  /** texto de las tarjetas a pantalla completa */
+  textoTarjeta: "#FFFFFF",
+  /** banda inferior del texto: fondo, texto, sombra y degradado de apoyo (r,g,b) */
+  bandaFondo: "rgba(0, 61, 41, 0.94)",
+  bandaTexto: "#FFFFFF",
+  bandaSombra: "rgba(0, 38, 25, 0.45)",
+  bandaDegradado: "0,32,21",
+  /** velo para el bucle y el final */
+  velo: "#003D29",
+  /** ribete del cuello del uniforme */
+  ribete: "#007743",
+};
+
+const PALETA_CALIDA: typeof PALETA_VERDE = {
+  fondoOscuro: "#EE9A55", // naranja pastel profundo (fondos de tarjeta)
+  acento: "#EE913F", // naranja de la fachada
+  verdeMedio: "#F8CF7A", // amarillo pastel
+  fondoClaro: "#FFF9EE",
+  verdePalido: "#FDF1DA",
+  texto: "#4A2C12",
+  textoSecundario: "#7A5A3A",
+  menta: "#FFF1CC", // crema (halos, brillos)
+  gris: "#B8AE9F",
+  amarillo: "#F2B200",
+  rojo: "#D64545",
+  blanco: "#FFFFFF",
+  textoTarjeta: "#4A2C12",
+  bandaFondo: "rgba(255, 247, 230, 0.96)",
+  bandaTexto: "#4A2C12",
+  bandaSombra: "rgba(150, 80, 20, 0.35)",
+  bandaDegradado: "70,40,12",
+  velo: "#3A230E",
+  ribete: "#EE913F",
+};
+
+export const PALETA = TEMA === "calido" ? PALETA_CALIDA : PALETA_VERDE;
 
 export const FUENTES = {
   titulo: "'Century Gothic', 'Questrial', 'Didact Gothic', sans-serif",
@@ -49,6 +91,7 @@ export type Escena = {
   textoSeg: number; // segundos que el texto queda en pantalla (hasta el final de la escena)
 };
 
+// Escena 7 (eventos de la empresa) se quitó en la v2. La 23 (familia) es nueva y va antes del cierre.
 export const ESCENAS: Escena[] = [
   { n: 1, bloque: 1, inicio: 0, fin: 5, texto: "Un descuido aquí no tiene reversa.", textoSeg: 3 },
   { n: 2, bloque: 1, inicio: 5, fin: 10, texto: "Aquí se trabaja con todos los sentidos.", textoSeg: 4 },
@@ -56,25 +99,25 @@ export const ESCENAS: Escena[] = [
   { n: 4, bloque: 2, inicio: 13, fin: 17, texto: "Llegar o seguir trabajando bajo efectos", textoSeg: 4 },
   { n: 5, bloque: 2, inicio: 17, fin: 21, texto: "Incluye medicamentos que alteren tus capacidades", textoSeg: 4 },
   { n: 6, bloque: 2, inicio: 21, fin: 25, texto: "No portar, consumir, distribuir ni vender", textoSeg: 4 },
-  { n: 7, bloque: 2, inicio: 25, fin: 29, texto: "Tampoco en eventos de la empresa", textoSeg: 4 },
-  { n: 8, bloque: 2, inicio: 29, fin: 33, texto: "No fumar en áreas cerradas", textoSeg: 4 },
-  { n: 9, bloque: 2, inicio: 33, fin: 37, texto: "Con uniforme, tampoco se fuma afuera", textoSeg: 4 },
-  { n: 10, bloque: 2, inicio: 37, fin: 40, texto: "Incumplir esta política es falta grave", textoSeg: 3 },
-  { n: 11, bloque: 3, inicio: 40, fin: 43, texto: "¿Cuándo se hacen las pruebas?", textoSeg: 3 },
-  { n: 12, bloque: 3, inicio: 43, fin: 47, texto: "Aleatoria: cualquiera puede ser seleccionado", textoSeg: 4 },
-  { n: 13, bloque: 3, inicio: 47, fin: 50, texto: "Por sospecha razonable", textoSeg: 3 },
-  { n: 14, bloque: 3, inicio: 50, fin: 54, texto: "Después de un incidente o accidente", textoSeg: 4 },
-  { n: 15, bloque: 3, inicio: 54, fin: 57, texto: "Al ingresar a la empresa", textoSeg: 3 },
-  { n: 16, bloque: 3, inicio: 57, fin: 61, texto: "La practica personal de salud con licencia SST", textoSeg: 4 },
-  { n: 17, bloque: 3, inicio: 61, fin: 64, texto: "Tus resultados son confidenciales", textoSeg: 3 },
-  { n: 18, bloque: 4, inicio: 64, fin: 68, texto: "¿Necesitas ayuda? Pídela.", textoSeg: 4 },
-  { n: 19, bloque: 4, inicio: 68, fin: 72, texto: "La dependencia también es un tema de salud", textoSeg: 4 },
-  { n: 20, bloque: 4, inicio: 72, fin: 76, texto: "Te orientamos hacia tu EPS y ARL", textoSeg: 4 },
-  { n: 21, bloque: 5, inicio: 76, fin: 80, texto: "Trabaja sobrio. Vuelve completo a casa.", textoSeg: 4 },
-  { n: 22, bloque: 5, inicio: 80, fin: 84, texto: "Molino de Oriente · Política SIG-TH-POL-01-01", textoSeg: 4 },
+  { n: 8, bloque: 2, inicio: 25, fin: 29, texto: "No fumar en áreas cerradas", textoSeg: 4 },
+  { n: 9, bloque: 2, inicio: 29, fin: 33, texto: "Con uniforme, tampoco se fuma afuera", textoSeg: 4 },
+  { n: 10, bloque: 2, inicio: 33, fin: 36, texto: "Incumplir esta política es falta grave", textoSeg: 3 },
+  { n: 11, bloque: 3, inicio: 36, fin: 39, texto: "¿Cuándo se hacen las pruebas?", textoSeg: 3 },
+  { n: 12, bloque: 3, inicio: 39, fin: 43, texto: "Aleatoria: cualquiera puede ser seleccionado", textoSeg: 4 },
+  { n: 13, bloque: 3, inicio: 43, fin: 47, texto: "Por sospecha razonable", textoSeg: 3 },
+  { n: 14, bloque: 3, inicio: 47, fin: 51, texto: "Después de un incidente o accidente", textoSeg: 4 },
+  { n: 15, bloque: 3, inicio: 51, fin: 54, texto: "Al ingresar a la empresa", textoSeg: 3 },
+  { n: 16, bloque: 3, inicio: 54, fin: 58, texto: "La practica personal de salud con licencia SST", textoSeg: 4 },
+  { n: 17, bloque: 3, inicio: 58, fin: 61, texto: "Tus resultados son confidenciales", textoSeg: 3 },
+  { n: 18, bloque: 4, inicio: 61, fin: 65, texto: "¿Necesitas ayuda? Pídela.", textoSeg: 4 },
+  { n: 19, bloque: 4, inicio: 65, fin: 69, texto: "La dependencia también es un tema de salud", textoSeg: 4 },
+  { n: 20, bloque: 4, inicio: 69, fin: 73, texto: "Te orientamos hacia tu EPS y ARL", textoSeg: 4 },
+  { n: 23, bloque: 5, inicio: 73, fin: 78, texto: "Tus hijos te esperan. Ese tiempo no vuelve.", textoSeg: 3 },
+  { n: 21, bloque: 5, inicio: 78, fin: 82, texto: "Trabaja sobrio. Vuelve completo a casa.", textoSeg: 4 },
+  { n: 22, bloque: 5, inicio: 82, fin: 86, texto: "Molino de Oriente · Política SIG-TH-POL-01-01", textoSeg: 4 },
 ];
 
-export const DURACION_TOTAL = 84 * FPS; // 2520 cuadros
+export const DURACION_TOTAL = 86 * FPS; // 2580 cuadros
 
 export const seg = (s: number) => Math.round(s * FPS);
 export const duracionEscena = (e: Escena) => seg(e.fin - e.inicio);

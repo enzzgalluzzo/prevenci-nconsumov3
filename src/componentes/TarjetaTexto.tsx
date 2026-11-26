@@ -37,8 +37,8 @@ export const TextoEscena: React.FC<{
         pointerEvents: "none",
         background:
           posicion === "abajo"
-            ? "linear-gradient(to top, rgba(0,32,21,0.78) 0%, rgba(0,32,21,0.45) 26%, rgba(0,32,21,0) 46%)"
-            : "linear-gradient(to bottom, rgba(0,32,21,0.78) 0%, rgba(0,32,21,0.45) 26%, rgba(0,32,21,0) 46%)",
+            ? `linear-gradient(to top, rgba(${PALETA.bandaDegradado},0.78) 0%, rgba(${PALETA.bandaDegradado},0.45) 26%, rgba(${PALETA.bandaDegradado},0) 46%)`
+            : `linear-gradient(to bottom, rgba(${PALETA.bandaDegradado},0.78) 0%, rgba(${PALETA.bandaDegradado},0.45) 26%, rgba(${PALETA.bandaDegradado},0) 46%)`,
       }}
     />
     <AbsoluteFill
@@ -54,11 +54,11 @@ export const TextoEscena: React.FC<{
           opacity,
           transform: `translateY(${dy}px)`,
           maxWidth: 1920 - MARGEN_X * 2,
-          background: "rgba(0, 61, 41, 0.94)",
+          background: PALETA.bandaFondo,
           borderLeft: `14px solid ${acento}`,
           borderRadius: 18,
           padding: "26px 48px 30px 40px",
-          boxShadow: "0 10px 0 rgba(0, 38, 25, 0.45)",
+          boxShadow: `0 10px 0 ${PALETA.bandaSombra}`,
         }}
       >
         <div
@@ -67,7 +67,7 @@ export const TextoEscena: React.FC<{
             fontWeight: 700,
             fontSize: TAMANO_TEXTO,
             lineHeight: 1.12,
-            color: PALETA.blanco,
+            color: PALETA.bandaTexto,
             letterSpacing: -0.5,
           }}
         >
@@ -95,7 +95,7 @@ export const TarjetaTexto: React.FC<{
 }> = ({
   n,
   fondo = PALETA.fondoOscuro,
-  colorTexto = PALETA.blanco,
+  colorTexto = PALETA.textoTarjeta,
   tamano = TAMANO_TITULO,
   deslizar = "abajo",
   children,
