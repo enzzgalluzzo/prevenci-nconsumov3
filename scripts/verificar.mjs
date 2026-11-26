@@ -23,7 +23,7 @@ const GUION = {};
   "Incluye medicamentos que alteren tus capacidades",
   "No portar, consumir, distribuir ni vender",
   null, // 7: eliminada en la v2
-  "No fumar en áreas cerradas",
+  "No se puede fumar dentro de la empresa ni sus vehículos.",
   "Con uniforme, tampoco se fuma afuera",
   "Incumplir esta política es falta grave",
   "¿Cuándo se hacen las pruebas?",
@@ -47,7 +47,7 @@ let fin = 0;
 for (const [, n, ini, f, texto, tseg] of filas) {
   if (texto !== GUION[Number(n)]) fallo(`Escena ${n}: el texto no coincide con el guion ("${texto}")`);
   const palabras = texto.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-  if (palabras > 8) fallo(`Escena ${n}: ${palabras} palabras (máx. 8)`);
+  if (palabras > (Number(n) === 8 ? 11 : 8)) fallo(`Escena ${n}: ${palabras} palabras (máx. 8; la 8 es texto dictado por TH)`);
   if (Number(tseg) < 3) fallo(`Escena ${n}: texto ${tseg} s (mín. 3)`);
   if (Number(tseg) > Number(f) - Number(ini)) fallo(`Escena ${n}: el texto dura más que la escena`);
   if (Number(ini) !== fin) fallo(`Escena ${n}: empieza en ${ini} s y debería empezar en ${fin} s`);

@@ -80,14 +80,14 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
   if (riesgo) {
     // sale de la acera y cruza en diagonal hacia la cámara, sin detenerse
     wx = ip(t, [0, CONGELA], [720, 860], (x) => x);
-    wy = ip(t, [0, CONGELA], [ACERA_LEJOS - 6, 800], (x) => x);
-    we = ip(t, [0, CONGELA], [0.74, 1.22], (x) => x);
+    wy = ip(t, [0, CONGELA], [ACERA_LEJOS - 6, 812], (x) => x);
+    we = ip(t, [0, CONGELA], [0.48, 0.8], (x) => x);
     caminando = true;
   } else {
     // camina hasta el borde, se detiene, mira hacia los carros, deja pasar y cruza
     wx = ip(t, [0, 18, 62, 118], [740, 770, 770, 880]);
     wy = ip(t, [0, 18, 62, 118], [ACERA_LEJOS - 20, ACERA_LEJOS - 4, ACERA_LEJOS - 4, 740]);
-    we = ip(t, [0, 18, 62, 118], [0.72, 0.74, 0.74, 0.95]);
+    we = ip(t, [0, 18, 62, 118], [0.46, 0.48, 0.48, 0.66]);
     caminando = t < 18 || t > 62;
     cabezaGiro = ip(t, [18, 28, 52, 60], [0, 12, 12, 0]);
     mirada = [ip(t, [18, 28, 52, 60], [0, 1, 1, 0]), 0];
@@ -99,8 +99,8 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
   // ---------- carro ----------
   // escena 1: viene por el carril cercano desde la derecha, del lado que tapa el bulto.
   // escena 2: el mismo carro pasa de largo mientras él espera en la acera.
-  const cx = riesgo ? ip(t, [30, CONGELA], [2600, 1230], (x) => x) : ip(t, [2, 58], [2450, -600], (x) => x);
-  const cy = riesgo ? 806 : 760;
+  const cx = riesgo ? ip(t, [30, CONGELA], [2800, 1370], (x) => x) : ip(t, [2, 58], [2600, -700], (x) => x);
+  const cy = riesgo ? 818 : 740;
   const giro = -(riesgo ? (2450 - cx) : (2450 - cx)) * 0.9;
 
   const bultoOscila = riesgo ? 4 * Math.sin(t * 0.3) : 1.2 * Math.sin(t * 0.25);
@@ -152,7 +152,7 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
       <Desenfoque px={2.5}>
         <circle cx={120} cy={470} r={90} fill="#6E9A62" />
         <circle cx={40} cy={500} r={70} fill="#5F8A55" />
-        <PlantaMolino id={`e01c-planta-${luz}`} x={150} y={ACERA_LEJOS - 40} escala={0.78} />
+        <PlantaMolino id={`e01c-planta-${luz}`} x={60} y={ACERA_LEJOS - 40} escala={0.86} />
         {/* poste de luz */}
         <rect x={1620} y={250} width={10} height={310} fill="#7B8186" />
         <path d="M 1625 250 Q 1640 220 1700 226" stroke="#7B8186" strokeWidth={8} fill="none" />
@@ -186,7 +186,8 @@ export const Calle: React.FC<CalleProps> = ({ t, luz, riesgo }) => {
       <circle cx={1260} cy={30} r={90} fill="#FFFBEA" opacity={0.5 * pal.sol} />
 
       {/* el carro va detrás del trabajador cuando aún no lo alcanza */}
-      <Carro x={cx} y={cy} escala={riesgo ? 1.25 : 0.95} giro={giro} luces={0} />
+      {/* escala real: el carro mide ~0,85 de la altura de una persona y ~2,5 veces de largo */}
+      <Carro x={cx} y={cy} escala={riesgo ? 1.55 : 1.15} giro={giro} luces={0} />
       {trabajador}
 
       {/* polvo ligero en el aire */}

@@ -102,7 +102,7 @@ export const ESCENAS: Escena[] = [
   { n: 4, bloque: 2, inicio: 13, fin: 17, texto: "Llegar o seguir trabajando bajo efectos", textoSeg: 4 },
   { n: 5, bloque: 2, inicio: 17, fin: 21, texto: "Incluye medicamentos que alteren tus capacidades", textoSeg: 4 },
   { n: 6, bloque: 2, inicio: 21, fin: 25, texto: "No portar, consumir, distribuir ni vender", textoSeg: 4 },
-  { n: 8, bloque: 2, inicio: 25, fin: 29, texto: "No fumar en áreas cerradas", textoSeg: 4 },
+  { n: 8, bloque: 2, inicio: 25, fin: 29, texto: "No se puede fumar dentro de la empresa ni sus vehículos.", textoSeg: 4 },
   { n: 9, bloque: 2, inicio: 29, fin: 33, texto: "Con uniforme, tampoco se fuma afuera", textoSeg: 4 },
   { n: 10, bloque: 2, inicio: 33, fin: 36, texto: "Incumplir esta política es falta grave", textoSeg: 3 },
   { n: 11, bloque: 3, inicio: 36, fin: 39, texto: "¿Cuándo se hacen las pruebas?", textoSeg: 3 },
