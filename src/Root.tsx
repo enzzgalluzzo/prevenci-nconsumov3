@@ -4,18 +4,28 @@ import { ALTO, ANCHO, CON_AUDIO, DURACION_TOTAL, EFECTOS, FPS, PISTAS } from "./
 import { Prueba } from "./Prueba";
 import { Video, VideoProps } from "./Video";
 
-/** Revisa qué archivos de audio existen en public/audio para no montar los que faltan. */
+const existe = async (r: string) => {
+  try {
+    const resp = await fetch(staticFile(r), { method: "HEAD" });
+    return resp.ok;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Revisa qué archivos de audio existen en public/audio para no montar los que faltan.
+ * Prefiere el .mp3 (pistas con licencia) y, si no está, usa el .wav generado por
+ * scripts/generar-audio.mjs. Devuelve las rutas reales encontradas.
+ */
 const buscarAudio = async (): Promise<string[]> => {
   if (!CON_AUDIO) return [];
   const rutas = Array.from(new Set([...Object.values(PISTAS), ...EFECTOS.map((e) => e.archivo)]));
   const res = await Promise.all(
     rutas.map(async (r) => {
-      try {
-        const resp = await fetch(staticFile(r), { method: "HEAD" });
-        return resp.ok ? r : null;
-      } catch {
-        return null;
-      }
+      if (await existe(r)) return r;
+      const wav = r.replace(/\.mp3$/, ".wav");
+      return (await existe(wav)) ? wav : null;
     }),
   );
   return res.filter((r): r is string => r !== null);

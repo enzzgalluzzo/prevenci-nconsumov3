@@ -8,3 +8,5 @@ out
 
 stills/revision/
 public/fonts/
+public/audio/*.wav
+revision-audio/

@@ -11,7 +11,9 @@ const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
  */
 export const Audio: React.FC<{ disponibles: string[] }> = ({ disponibles }) => {
   if (!CON_AUDIO) return null;
-  const hay = (p: string) => disponibles.includes(p);
+  // ruta real (.mp3 con licencia o .wav generado) o null si no existe
+  const ruta = (p: string) => disponibles.find((d) => d === p || d === p.replace(/\.mp3$/, ".wav")) ?? null;
+  const hay = (p: string) => ruta(p) !== null;
 
   // Tiempos clave (cuadros absolutos)
   const corteTension = seg(4.2); // la imagen se congela: la música se corta en seco
@@ -24,14 +26,14 @@ export const Audio: React.FC<{ disponibles: string[] }> = ({ disponibles }) => {
     <>
       {hay(PISTAS.tension) && (
         <Sequence from={0} durationInFrames={corteTension} name="Música tensión">
-          <AudioMedia src={staticFile(PISTAS.tension)} volume={(f) => interpolate(f, [0, 10], [0, 1], c)} />
+          <AudioMedia src={staticFile(ruta(PISTAS.tension)!)} volume={(f) => interpolate(f, [0, 10], [0, 1], c)} />
         </Sequence>
       )}
 
       {hay(PISTAS.principal) && (
         <Sequence from={inicioPrincipal} durationInFrames={finVideo - inicioPrincipal} name="Música principal">
           <AudioMedia
-            src={staticFile(PISTAS.principal)}
+            src={staticFile(ruta(PISTAS.principal)!)}
             loop
             volume={(f) => {
               const t = f + inicioPrincipal; // cuadro absoluto
@@ -49,7 +51,7 @@ export const Audio: React.FC<{ disponibles: string[] }> = ({ disponibles }) => {
       {hay(PISTAS.calida) && (
         <Sequence from={inicioCalida - F} durationInFrames={finCalida - inicioCalida + 2 * F} name="Música cálida">
           <AudioMedia
-            src={staticFile(PISTAS.calida)}
+            src={staticFile(ruta(PISTAS.calida)!)}
             loop
             volume={(f) => {
               const dur = finCalida - inicioCalida + 2 * F;
@@ -61,7 +63,7 @@ export const Audio: React.FC<{ disponibles: string[] }> = ({ disponibles }) => {
 
       {EFECTOS.filter((e) => hay(e.archivo)).map((e, i) => (
         <Sequence key={`${e.archivo}-${i}`} from={seg(e.seg)} name={e.archivo.replace("audio/", "")}>
-          <AudioMedia src={staticFile(e.archivo)} volume={e.volumen ?? 1} />
+          <AudioMedia src={staticFile(ruta(e.archivo)!)} volume={e.volumen ?? 1} />
         </Sequence>
       ))}
     </>

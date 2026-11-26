@@ -93,7 +93,7 @@ export type Efecto = { archivo: string; seg: number; volumen?: number };
 /** Efectos de sonido, en segundos absolutos del video. */
 export const EFECTOS: Efecto[] = [
   { archivo: "audio/sfx_golpe.mp3", seg: 4.2 }, // 1: congelado, golpe sordo
-  { archivo: "audio/sfx_rebobinado.mp3", seg: 5.0 }, // 2: rebobinado
+  { archivo: "audio/sfx_rebobinado.mp3", seg: 4.95, volumen: 0.9 }, // 1→2: rebobinado (sincronizado con el efecto visual de 5,0 a 5,8 s)
   { archivo: "audio/sfx_transicion.mp3", seg: 10.0 }, // 3: golpe suave de transición
   { archivo: "audio/sfx_distorsion.mp3", seg: 13.3, volumen: 0.5 }, // 4
   { archivo: "audio/sfx_tictac_lento.mp3", seg: 17.2 }, // 5
