@@ -3,7 +3,10 @@ import { Composition, staticFile } from "remotion";
 import { ALTO, ANCHO, CON_AUDIO, DURACION_TOTAL, duracionEscena, EFECTOS, ESCENAS, FPS, PISTAS } from "./config";
 import { ESCENA_POR_N } from "./escenas";
 import { Prueba } from "./Prueba";
+import { Estilos } from "./estilos/Estilos";
 import { Video, VideoProps } from "./Video";
+import { EscenaV3Sola, VideoV3 } from "./v3/VideoV3";
+import { PruebaV3 } from "./v3/PruebaV3";
 
 const existe = async (r: string) => {
   try {
@@ -42,6 +45,28 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
     <Composition id="Prueba" component={Prueba} durationInFrames={60} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition id="PruebaV3" component={PruebaV3} durationInFrames={30} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition
+      id="EscenaV3"
+      component={EscenaV3Sola}
+      durationInFrames={150}
+      fps={FPS}
+      width={ANCHO}
+      height={ALTO}
+      defaultProps={{ n: 1 }}
+      calculateMetadata={async ({ props }) => ({ durationInFrames: duracionEscena(ESCENAS.find((e) => e.n === props.n)!) })}
+    />
+    <Composition
+      id="VideoV3"
+      component={VideoV3}
+      durationInFrames={DURACION_TOTAL}
+      fps={FPS}
+      width={ANCHO}
+      height={ALTO}
+      defaultProps={{ audioDisponible: [] as string[] }}
+      calculateMetadata={async () => ({ props: { audioDisponible: await buscarAudio() } })}
+    />
+    <Composition id="Estilos" component={Estilos} durationInFrames={30} fps={FPS} width={ANCHO} height={ALTO} defaultProps={{ n: "A" as const }} />
     <Composition
       id="Escena"
       component={EscenaSola}
