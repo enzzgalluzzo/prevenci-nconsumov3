@@ -271,7 +271,8 @@ const Perfil: React.FC<CuerpoProps> = (p) => {
               strokeWidth={4}
               strokeLinecap="round"
             />
-            <path d={p.expresion === "sonrisa" ? "M 18,24 Q 24,28 30,23" : p.expresion === "triste" ? "M 18,26 Q 24,23 30,26" : "M 19,25 L 29,24"} fill="none" stroke={c.pielSombra} strokeWidth={3} strokeLinecap="round" />
+            {/* boca: dentro del contorno de la cara (a y≈24 el borde está en x≈22) */}
+            <path d={p.expresion === "sonrisa" ? "M 11,22 Q 15,25.5 19.5,22" : p.expresion === "triste" ? "M 11,24.5 Q 15,22 19.5,24.5" : "M 12,23.5 L 19.5,23"} fill="none" stroke={c.pielSombra} strokeWidth={3} strokeLinecap="round" />
           </>
         )}
         {/* pelo / cofia */}
